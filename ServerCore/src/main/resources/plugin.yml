@@ -1,0 +1,94 @@
+name: ServerCore
+version: '${project.version}'
+main: com.yourserver.servercore.ServerCore
+api-version: '26.3'
+description: Shop, sell, scoreboard, auction house and economy in one plugin.
+author: You
+
+commands:
+  shop:
+    description: Open the server shop.
+    permission: servercore.shop
+  sell:
+    description: Sell items (GUI, hand, or all).
+    usage: /sell [hand|all]
+    permission: servercore.sell
+  auction:
+    description: Auction house.
+    usage: /ah [sell <price>|mine|claim]
+    aliases: [ah, auctionhouse]
+    permission: servercore.auction
+  balance:
+    description: Check your balance.
+    aliases: [bal, money]
+    permission: servercore.balance
+  pay:
+    description: Pay another player.
+    usage: /pay <player> <amount>
+    permission: servercore.pay
+  baltop:
+    description: Richest players.
+    aliases: [balancetop]
+    permission: servercore.baltop
+  eco:
+    description: Admin economy commands.
+    usage: /eco <give|take|set> <player> <amount>
+    permission: servercore.eco
+  sethome:
+    description: Set a home.
+    usage: /sethome [name]
+    permission: servercore.home
+  home:
+    description: Teleport to a home.
+    usage: /home [name]
+    permission: servercore.home
+  delhome:
+    description: Delete a home.
+    usage: /delhome <name>
+    aliases: [removehome]
+    permission: servercore.home
+  homes:
+    description: List your homes.
+    permission: servercore.home
+  team:
+    description: Team commands.
+    usage: /team help
+    aliases: [t, teams, party]
+    permission: servercore.team
+  sidebar:
+    description: Toggle your scoreboard.
+    aliases: [sb]
+    permission: servercore.sidebar
+  servercore:
+    description: ServerCore admin commands.
+    usage: /servercore reload
+    aliases: [sc]
+    permission: servercore.admin
+
+permissions:
+  servercore.shop:
+    default: true
+  servercore.sell:
+    default: true
+  servercore.auction:
+    default: true
+  servercore.balance:
+    default: true
+  servercore.balance.others:
+    default: true
+  servercore.pay:
+    default: true
+  servercore.baltop:
+    default: true
+  servercore.sidebar:
+    default: true
+  servercore.home:
+    default: true
+  servercore.team:
+    default: true
+  servercore.teleport.bypassdelay:
+    default: op
+  servercore.eco:
+    default: op
+  servercore.admin:
+    default: op

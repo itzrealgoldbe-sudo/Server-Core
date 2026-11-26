@@ -1,0 +1,75 @@
+# Shop categories. Each item: MATERIAL: { buy: <price>, sell: <price> }
+# Leave out buy or sell (or set to -1) to make an item sell-only or buy-only.
+# "slot" is where the category icon goes in the main menu (0 = top-left).
+categories:
+  blocks:
+    name: "<green><bold>Blocks"
+    lore: ["<gray>Building blocks"]
+    icon: GRASS_BLOCK
+    slot: 10
+    title: "<dark_green>Shop » Blocks"
+    items:
+      DIRT: { buy: 1, sell: 0.1 }
+      COBBLESTONE: { buy: 1, sell: 0.2 }
+      STONE: { buy: 2, sell: 0.5 }
+      OAK_LOG: { buy: 4, sell: 1 }
+      SPRUCE_LOG: { buy: 4, sell: 1 }
+      BIRCH_LOG: { buy: 4, sell: 1 }
+      SAND: { buy: 2, sell: 0.5 }
+      GLASS: { buy: 3 }
+      BRICKS: { buy: 6 }
+      QUARTZ_BLOCK: { buy: 20 }
+
+  ores:
+    name: "<aqua><bold>Ores & Minerals"
+    lore: ["<gray>Valuables"]
+    icon: DIAMOND
+    slot: 12
+    title: "<dark_aqua>Shop » Ores"
+    items:
+      COAL: { buy: 5, sell: 1 }
+      IRON_INGOT: { buy: 15, sell: 4 }
+      GOLD_INGOT: { buy: 25, sell: 6 }
+      REDSTONE: { buy: 5, sell: 1 }
+      LAPIS_LAZULI: { buy: 8, sell: 2 }
+      EMERALD: { buy: 60, sell: 15 }
+      DIAMOND: { buy: 150, sell: 40 }
+      NETHERITE_INGOT: { buy: 2500, sell: 600 }
+
+  farming:
+    name: "<yellow><bold>Farming"
+    lore: ["<gray>Crops and seeds"]
+    icon: WHEAT
+    slot: 14
+    title: "<gold>Shop » Farming"
+    items:
+      WHEAT_SEEDS: { buy: 1, sell: 0.1 }
+      WHEAT: { buy: 3, sell: 1 }
+      CARROT: { buy: 3, sell: 1 }
+      POTATO: { buy: 3, sell: 1 }
+      PUMPKIN: { buy: 8, sell: 2 }
+      MELON_SLICE: { buy: 1, sell: 0.3 }
+      SUGAR_CANE: { buy: 3, sell: 1 }
+      CACTUS: { buy: 3, sell: 1 }
+
+  mobs:
+    name: "<red><bold>Mob Drops"
+    lore: ["<gray>Sell your grinder loot"]
+    icon: ROTTEN_FLESH
+    slot: 16
+    title: "<dark_red>Shop » Mob Drops"
+    items:
+      ROTTEN_FLESH: { sell: 0.2 }
+      BONE: { buy: 3, sell: 0.5 }
+      STRING: { buy: 3, sell: 0.5 }
+      GUNPOWDER: { buy: 6, sell: 1.5 }
+      SPIDER_EYE: { sell: 1 }
+      ENDER_PEARL: { buy: 40, sell: 8 }
+      BLAZE_ROD: { buy: 40, sell: 8 }
+      SLIME_BALL: { buy: 15, sell: 3 }
+
+# Items that can be sold with /sell but don't appear in the shop menu.
+sell-only:
+  FLINT: 0.3
+  FEATHER: 0.3
+  LEATHER: 1

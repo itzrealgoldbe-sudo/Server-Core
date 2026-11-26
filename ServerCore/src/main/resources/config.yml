@@ -1,0 +1,224 @@
+# ServerCore config — all text uses MiniMessage: https://docs.advntr.dev/minimessage/format.html
+prefix: "<dark_gray>[<gold>Server</gold>]</dark_gray> "
+
+# How often balances and auctions are saved to disk (they are also saved on shutdown).
+autosave-seconds: 60
+
+economy:
+  starting-balance: 100.0
+  baltop-size: 10
+
+shop:
+  main-title: "<dark_green><bold>Server Shop"
+  main-rows: 3
+  filler: GRAY_STAINED_GLASS_PANE
+  # Shown on every item in a category. <price> and <stack> are filled in.
+  lore-buy:
+    - "<gray>Buy: <green>$<price> <dark_gray>each"
+    - "<yellow>Left-click <gray>buy 1 <dark_gray>| <yellow>Shift-left <gray>buy <stack>"
+  lore-sell:
+    - "<gray>Sell: <gold>$<price> <dark_gray>each"
+    - "<yellow>Right-click <gray>sell 1 <dark_gray>| <yellow>Shift-right <gray>sell all"
+
+sell:
+  gui-title: "<dark_green>Put items in, close to sell"
+  # Don't sell items that were renamed (protects named gear from /sell all).
+  ignore-named-items: true
+
+scoreboard:
+  enabled: true
+  update-ticks: 20
+  date-format: "MM/dd/yy"
+  title: "<gradient:gold:yellow><bold>MY SERVER</bold></gradient>"
+  # Max 15 lines. Placeholders: <player> <balance> <online> <max> <world> <ping>
+  # <kills> <deaths> <listings> <homes> <team> <date> <x> <y> <z>
+  lines:
+    - "<dark_gray><date>"
+    - ""
+    - "<white>Player: <yellow><player>"
+    - "<white>Balance: <green>$<balance>"
+    - " "
+    - "<white>Kills: <red><kills>"
+    - "<white>Deaths: <red><deaths>"
+    - "  "
+    - "<white>Team: <team>"
+    - "<white>Auctions: <light_purple><listings>"
+    - "<white>Online: <aqua><online>/<max>"
+    - "   "
+    - "<gold>play.yourserver.net"
+
+auction:
+  duration-hours: 48
+  min-price: 1
+  max-price: 1000000000
+  sales-tax-percent: 5        # taken from the seller's earnings
+  listing-fee-percent: 0      # charged to the seller when listing
+  default-max-listings: 5     # override with permission servercore.auction.limit.<number>
+  blacklist:
+    - BEDROCK
+    - BARRIER
+    - COMMAND_BLOCK
+    - STRUCTURE_BLOCK
+  title: "<dark_purple>Auction House <dark_gray>(<page>/<pages>)"
+  mine-title: "<dark_purple>Your Listings <dark_gray>(<page>/<pages>)"
+  confirm-title: "<dark_green>Confirm Purchase"
+  listing-lore:
+    - "<dark_gray>-------------------"
+    - "<gray>Seller: <white><seller>"
+    - "<gray>Price: <green>$<price>"
+    - "<gray>Expires in: <yellow><expires>"
+  buy-hint: "<yellow>Click to buy"
+  cancel-hint: "<red>Click to cancel and get it back"
+
+teleport:
+  # Seconds to stand still before /home and /team home teleport. 0 = instant.
+  # Bypass with permission servercore.teleport.bypassdelay
+  delay-seconds: 3
+
+homes:
+  # Max homes per player. Give more with permission servercore.homes.<number> (e.g. servercore.homes.5)
+  default-max: 3
+
+teams:
+  max-members: 8
+  name-min-length: 3
+  name-max-length: 12
+  create-cost: 0
+  invite-expire-seconds: 120
+  default-color: aqua
+  friendly-fire-default: false
+  # Show the team name in front of players' names in chat.
+  chat-tag: true
+  chat-tag-format: "<gray>[<team><gray>] "
+  chat-format: "<dark_aqua>[Team] <aqua><player><gray>: <white><message>"
+  no-team-placeholder: "<gray>None"
+  info:
+    - "<dark_gray>--------- <team> <dark_gray>---------"
+    - "<gray>Owner: <gold><owner>"
+    - "<gray>Officers: <officers>"
+    - "<gray>Members: <members>"
+    - "<gray>Size: <white><size>/<max> <dark_gray>| <gray>PvP: <white><pvp> <dark_gray>| <gray>Home: <white><home>"
+  help:
+    - "<gold><bold>Team Commands"
+    - "<yellow>/team create <name> <gray>- make a team"
+    - "<yellow>/team invite <player> <gray>- invite someone"
+    - "<yellow>/team join [team] <gray>- accept an invite"
+    - "<yellow>/team leave <gray>- leave your team"
+    - "<yellow>/team kick <player> <gray>- remove a member"
+    - "<yellow>/team promote|demote <player> <gray>- officers"
+    - "<yellow>/team transfer <player> <gray>- give ownership"
+    - "<yellow>/team info [team] <gray>| <yellow>/team list"
+    - "<yellow>/team chat [msg] <gray>- team chat (no msg = toggle)"
+    - "<yellow>/team sethome <gray>| <yellow>/team home"
+    - "<yellow>/team pvp <gray>- toggle friendly fire"
+    - "<yellow>/team color <color> <gray>| <yellow>/team rename <name>"
+    - "<yellow>/team disband <gray>- delete the team"
+
+messages:
+  no-permission: "<red>You don't have permission."
+  players-only: "<red>Only players can do that."
+  player-not-found: "<red>Player <white><player></white> has never joined."
+  invalid-amount: "<red>That isn't a valid amount."
+  not-enough-money: "<red>You need <white>$<amount></white> for that."
+  inventory-full: "<red>Your inventory is full."
+  reloaded: "<green>ServerCore reloaded."
+
+  balance: "<gray>Balance: <green>$<amount>"
+  balance-other: "<gray><player>'s balance: <green>$<amount>"
+  paid: "<gray>You paid <yellow><player></yellow> <green>$<amount></green>."
+  received-payment: "<yellow><player></yellow> <gray>paid you <green>$<amount></green>."
+  cannot-pay-self: "<red>You can't pay yourself."
+  eco-set: "<gray>Set <yellow><player></yellow>'s balance to <green>$<amount></green>."
+  eco-give: "<gray>Gave <green>$<amount></green> to <yellow><player></yellow>."
+  eco-take: "<gray>Took <green>$<amount></green> from <yellow><player></yellow>."
+  eco-usage: "<red>Usage: /eco <give|take|set> <player> <amount>"
+  pay-usage: "<red>Usage: /pay <player> <amount>"
+  baltop-header: "<gold><bold>Top Balances"
+  baltop-entry: "<gray><rank>. <yellow><player> <dark_gray>- <green>$<amount>"
+
+  shop-bought: "<gray>Bought <white><amount>x <item></white> for <green>$<price></green>."
+  shop-not-buyable: "<red>That item can't be bought."
+  shop-not-sellable: "<red>That item can't be sold."
+  shop-empty: "<red>The shop has no categories. Check shop.yml."
+
+  sold: "<gray>Sold <white><amount></white> item(s) for <green>$<price></green>."
+  sell-nothing: "<red>You have nothing sellable."
+  sell-usage: "<red>Usage: /sell [hand|all]"
+
+  auction-usage: "<red>Usage: /ah, /ah sell <price>, /ah mine, /ah claim"
+  auction-hold-item: "<red>Hold the item you want to sell."
+  auction-price-range: "<red>Price must be between <white>$<min></white> and <white>$<max></white>."
+  auction-limit: "<red>You can only have <white><limit></white> active listings."
+  auction-blacklisted: "<red>That item can't be auctioned."
+  auction-fee: "<gray>Paid a listing fee of <green>$<amount></green>."
+  auction-listed: "<gray>Listed <white><item></white> for <green>$<price></green>."
+  auction-gone: "<red>That listing is no longer available."
+  auction-own: "<red>You can't buy your own listing. Use /ah mine to cancel it."
+  auction-bought: "<gray>You bought <white><item></white> for <green>$<price></green>."
+  auction-sold-seller: "<yellow><player></yellow> <gray>bought your <white><item></white>. You earned <green>$<amount></green>."
+  auction-sold-offline: "<gray>While you were away your auctions earned <green>$<amount></green>."
+  auction-expired: "<gray>Your <white><item></white> listing expired. Get it back with <yellow>/ah claim</yellow>."
+  auction-cancelled: "<gray>Listing cancelled, item returned."
+  auction-claimed: "<gray>Claimed <white><amount></white> item(s)."
+  auction-claim-none: "<red>You have nothing to claim."
+  auction-claim-pending: "<gray>You have <white><amount></white> item(s) waiting. Use <yellow>/ah claim</yellow>."
+
+  teleport-warmup: "<gray>Teleporting in <yellow><seconds></yellow>s, don't move..."
+  teleport-cancelled: "<red>Teleport cancelled because you moved."
+
+  home-set: "<gray>Home <yellow><home></yellow> set. <dark_gray>(<count>/<max>)"
+  home-limit: "<red>You can only have <white><max></white> homes. Delete one with /delhome <name>."
+  home-invalid-name: "<red>Home names can use letters, numbers, _ and - (max 16)."
+  home-none: "<red>You don't have any homes. Use <yellow>/sethome</yellow>."
+  home-not-found: "<red>No home called <white><home></white>."
+  home-deleted: "<gray>Deleted home <yellow><home></yellow>."
+  home-teleported: "<gray>Teleported to <yellow><home></yellow>."
+  home-world-missing: "<red>That home's world isn't loaded."
+  home-list: "<gray>Homes <dark_gray>(<count>/<max>)<gray>: <homes>"
+  delhome-usage: "<red>Usage: /delhome <name>"
+
+  team-not-in-team: "<red>You're not in a team."
+  team-already-in-team: "<red>You're already in a team. Leave it first."
+  team-not-officer: "<red>Only the owner or officers can do that."
+  team-not-owner: "<red>Only the team owner can do that."
+  team-invalid-name: "<red>Team names must be <min>-<max> letters, numbers or _."
+  team-name-taken: "<red>A team called <white><team></white> already exists."
+  team-created: "<gray>Created team <team><gray>! Invite people with <yellow>/team invite <player></yellow>."
+  team-disbanded: "<red>Team <team> <red>was disbanded."
+  team-player-offline: "<red><player> isn't online."
+  team-target-in-team: "<red><player> is already in a team."
+  team-full: "<red>The team is full (<max> members)."
+  team-invite-sent: "<gray>Invited <yellow><player></yellow>."
+  team-invite-received: "<yellow><player></yellow> <gray>invited you to <team><gray>. <accept>"
+  team-accept-button: "<green><bold>[ACCEPT]"
+  team-no-invite: "<red>You don't have an invite to that team."
+  team-usage-join: "<red>You have several invites. Use /team join <team>."
+  team-usage-player: "<red>Name a player."
+  team-joined: "<yellow><player></yellow> <gray>joined <team><gray>!"
+  team-owner-cannot-leave: "<red>Owners can't leave. Use /team transfer or /team disband."
+  team-left: "<gray>You left <team><gray>."
+  team-member-left: "<yellow><player></yellow> <gray>left the team."
+  team-not-member: "<red><player> isn't in your team."
+  team-cannot-kick: "<red>You can't kick that player."
+  team-kicked: "<yellow><player></yellow> <gray>was kicked from the team."
+  team-you-were-kicked: "<red>You were kicked from <team><red>."
+  team-promoted: "<yellow><player></yellow> <gray>is now an officer."
+  team-demoted: "<yellow><player></yellow> <gray>is no longer an officer."
+  team-transferred: "<yellow><player></yellow> <gray>is the new team owner."
+  team-not-found: "<red>No team or player called <white><team></white>."
+  team-list-empty: "<gray>There are no teams yet."
+  team-list-header: "<gold><bold>Teams <gray>(<count>)"
+  team-list-entry: "<team> <gray>- <white><size></white> members, <green><online></green> online <dark_gray>(owner: <owner>)"
+  team-chat-on: "<green>Team chat on. Your messages only go to your team."
+  team-chat-off: "<red>Team chat off."
+  team-home-set: "<yellow><player></yellow> <gray>set the team home."
+  team-home-none: "<red>Your team has no home. An officer can use /team sethome."
+  team-home-teleported: "<gray>Teleported to your team home."
+  team-pvp-on: "<yellow><player></yellow> <gray>turned friendly fire <red>ON</red>."
+  team-pvp-off: "<yellow><player></yellow> <gray>turned friendly fire <green>OFF</green>."
+  team-bad-color: "<red>Pick a color: <gray><colors>"
+  team-color-changed: "<gray>Team color changed: <team>"
+  team-renamed: "<gray>Team renamed to <team><gray>."
+
+  scoreboard-on: "<green>Scoreboard shown."
+  scoreboard-off: "<red>Scoreboard hidden."
