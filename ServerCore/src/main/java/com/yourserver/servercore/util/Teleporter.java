@@ -43,6 +43,11 @@ public class Teleporter implements Listener {
         pending.put(player.getUniqueId(), task);
     }
 
+    /** Cancels a pending warmup (e.g. when the player gets combat tagged). */
+    public void cancelPending(Player player) {
+        if (cancel(player.getUniqueId())) Text.send(player, "teleport-cancelled-combat");
+    }
+
     private boolean cancel(UUID id) {
         BukkitTask task = pending.remove(id);
         if (task == null) return false;

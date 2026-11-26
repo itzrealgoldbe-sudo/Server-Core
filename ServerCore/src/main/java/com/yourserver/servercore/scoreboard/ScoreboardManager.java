@@ -8,7 +8,6 @@ import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.minimessage.tag.resolver.TagResolver;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
-import org.bukkit.Statistic;
 import org.bukkit.entity.Player;
 import org.bukkit.scheduler.BukkitTask;
 import org.bukkit.scoreboard.Criteria;
@@ -134,12 +133,13 @@ public class ScoreboardManager {
         return TagResolver.resolver(
                 Text.ph("player", p.getName()),
                 Text.ph("balance", Text.money(plugin.economy().balance(p.getUniqueId()))),
-                Text.ph("online", Bukkit.getOnlinePlayers().size()),
+                Text.ph("online", plugin.staff().visibleOnline()),
+                Text.ph("bounty", Text.money(plugin.bounties().bountyOn(p.getUniqueId()))),
                 Text.ph("max", Bukkit.getMaxPlayers()),
                 Text.ph("world", p.getWorld().getName()),
                 Text.ph("ping", p.getPing()),
-                Text.ph("kills", p.getStatistic(Statistic.PLAYER_KILLS)),
-                Text.ph("deaths", p.getStatistic(Statistic.DEATHS)),
+                Text.ph("kills", (long) plugin.stats().get(p.getUniqueId(), com.yourserver.servercore.stats.StatsManager.Stat.KILLS)),
+                Text.ph("deaths", (long) plugin.stats().get(p.getUniqueId(), com.yourserver.servercore.stats.StatsManager.Stat.DEATHS)),
                 Text.ph("listings", plugin.auctions().countBySeller(p.getUniqueId())),
                 Text.ph("homes", plugin.homes().homes(p.getUniqueId()).size()),
                 Text.comp("team", team == null

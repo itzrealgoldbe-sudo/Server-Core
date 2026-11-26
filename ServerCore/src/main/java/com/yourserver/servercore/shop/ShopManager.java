@@ -4,6 +4,7 @@ import com.yourserver.servercore.ServerCore;
 import org.bukkit.Material;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
+import org.bukkit.entity.EntityType;
 
 import java.io.File;
 import java.util.ArrayList;
@@ -15,9 +16,10 @@ import java.util.Map;
 /** Loads shop.yml: categories, buy prices and sell prices. */
 public class ShopManager {
 
-    public record ShopItem(Material material, double buy, double sell) {
+    /** spawner is non-null for spawner items (e.g. ZOMBIE_SPAWNER in shop.yml). Spawners are buy-only. */
+    public record ShopItem(Material material, double buy, double sell, EntityType spawner) {
         public boolean canBuy() { return buy >= 0; }
-        public boolean canSell() { return sell >= 0; }
+        public boolean canSell() { return sell >= 0 && spawner == null; }
     }
 
     public record Category(String id, String name, List<String> lore, Material icon, int slot,
@@ -47,11 +49,21 @@ public class ShopManager {
                 ConfigurationSection itemSec = c.getConfigurationSection("items");
                 if (itemSec != null) {
                     for (String key : itemSec.getKeys(false)) {
-                        Material m = parse(key);
-                        if (m == null) continue;
                         double buy = itemSec.getDouble(key + ".buy", -1);
                         double sell = itemSec.getDouble(key + ".sell", -1);
-                        items.add(new ShopItem(m, buy, sell));
+                        String upper = key.toUpperCase(java.util.Locale.ROOT);
+                        if (upper.endsWith("_SPAWNER") && !upper.equals("TRIAL_SPAWNER")) {
+                            EntityType type = plugin.spawners().parse(upper.substring(0, upper.length() - "_SPAWNER".length()));
+                            if (type == null) {
+                                plugin.getLogger().warning("shop.yml: unknown spawner mob '" + key + "'");
+                                continue;
+                            }
+                            items.add(new ShopItem(Material.SPAWNER, buy, -1, type));
+                            continue;
+                        }
+                        Material m = parse(key);
+                        if (m == null) continue;
+                        items.add(new ShopItem(m, buy, sell, null));
                         if (sell >= 0) sellPrices.put(m, sell);
                     }
                 }

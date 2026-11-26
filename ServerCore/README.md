@@ -1,57 +1,81 @@
-# ServerCore
+# ServerCore — TwinksSMP
 
-Your own all-in-one plugin for **Paper 26.3**: Shop, Sell, Auction House, Scoreboard, Teams, Homes, and a built-in Economy.
+One all-in-one plugin for **Paper 26.3**, built for a DonutSMP-style sword SMP.
+Full price list: `PRICES.csv` (open it in Excel or Google Sheets).
 
 ## Build the .jar
+Upload this folder to GitHub → **Actions** builds it → download **ServerCore-jar** → put `ServerCore-1.0.0.jar` in `plugins/`.
+(Or locally: JDK 25 + Maven, run `mvn package`, the jar is in `target/`.)
 
-1. Install **JDK 25** (e.g. from adoptium.net) and **Maven** (maven.apache.org).
-2. Open a terminal in this folder and run:
-   ```
-   mvn package
-   ```
-3. Your plugin is `target/ServerCore-1.0.0.jar`. Drop it in your server's `plugins/` folder and restart.
+After updating, delete `plugins/ServerCore/config.yml` and `shop.yml` once so the new settings get created.
 
-> Building in IntelliJ IDEA also works: File → Open → this folder → run the Maven `package` goal.
+---
 
-## Commands
+## Economy
+- Start with $100. `/bal [player]`, `/pay <player> <amount>` (`5k`, `2.5m` work), `/baltop`
+- Admin: `/eco give|take|set <player> <amount>`
 
-| Command | What it does | Permission (default) |
-|---|---|---|
-| `/shop` | Category shop GUI. Left-click buy 1, Shift-left buy a stack, Right-click sell 1, Shift-right sell all | servercore.shop (everyone) |
-| `/sell` | Opens a chest; put items in, close it, they're sold | servercore.sell (everyone) |
-| `/sell hand` / `/sell all` | Sell held item / everything sellable | servercore.sell |
-| `/ah` | Browse the auction house | servercore.auction (everyone) |
-| `/ah sell <price>` | List the item in your hand (`1k`, `2.5m` work) | servercore.auction |
-| `/ah mine` | Your listings, click to cancel | servercore.auction |
-| `/ah claim` | Collect expired/returned items | servercore.auction |
-| `/sethome [name]` | Set a home (max **3**, default name `home`) | servercore.home (everyone) |
-| `/home [name]` | Teleport home (3s warmup, cancels if you move) | servercore.home |
-| `/delhome <name>` / `/homes` | Delete / list (clickable) homes | servercore.home |
-| `/team ...` | create, invite, join, leave, kick, promote, demote, transfer, info, list, chat, sethome, home, pvp, color, rename, disband | servercore.team (everyone) |
-| `/balance [player]`, `/pay <player> <amt>`, `/baltop` | Money | everyone |
-| `/eco give/take/set <player> <amt>` | Admin money control | servercore.eco (op) |
-| `/sidebar` (`/sb`) | Hide/show your scoreboard | servercore.sidebar (everyone) |
-| `/servercore reload` | Reload config.yml and shop.yml | servercore.admin (op) |
+## Shop — `/shop`
+- 14 categories, 331 items: PvP Gear, Building Blocks, Wood, Colored Blocks, Ores, Farming, Food, Mob Drops, Redstone, Nether, End, Decoration, Special, Spawners
+- Left-click buy 1 · Shift-left buy a stack · Right-click sell 1 · Shift-right sell all
+- PvP Gear: Totem $25k, Golden Apple $2.5k, Enchanted Golden Apple $100k, Ender Pearl $105, Ender Chest $2.5k, Shulker Box $3k, Obsidian $60
+- No end crystals, respawn anchors, shulker shells, or ghast tears for sale
+- Nothing can be bought, crafted and sold for profit
 
-### Extra permissions
-- `servercore.homes.<number>`: more homes, e.g. `servercore.homes.5` for VIPs
-- `servercore.auction.limit.<number>`: more auction listings, e.g. `servercore.auction.limit.20`
-- `servercore.teleport.bypassdelay`: instant /home and /team home (op by default)
+## Selling
+- `/sell` opens a chest — close it to sell. `/sell hand`, `/sell all`
+- DonutSMP-style prices: sugar cane $6, rotten flesh $5, bones $5, blaze rods $40, ender pearls $35
+- Renamed items are never sold
 
-## Customising
+## Spawners
+- 16 in the shop, $20k (chicken) to $250k (iron golem)
+- Stack by right-clicking a spawner with the same type (crouch = whole stack), up to 1,000
+- Stacked spawners make loot into storage every 30s (player within 128 blocks) instead of spawning mobs
+- Right-click a spawner: take items, **SELL ALL**, or take everything
+- Only the owner + teammates can use/break it; explosion-proof
+- Mine with a Silk Touch pickaxe (must be empty first) — you get the whole stack back
+- Spawn eggs can't change spawners
+- Admin: `/servercore spawner <player> <mob> [amount]`
 
-Everything is in `plugins/ServerCore/`:
+## Auction House — `/ah`
+- `/ah sell <price>`, `/ah mine` (click to cancel), `/ah claim`
+- 48h listings, 5% tax, 5 listings (more with `servercore.auction.limit.<n>`), confirm before buying, offline sellers get paid
 
-- **config.yml**: every message, the scoreboard title/lines, auction tax/duration/limits, team settings, home limit, teleport delay. Text uses MiniMessage (`<red>`, `<bold>`, `<gradient:gold:yellow>`, `<#ff8800>` …).
-- **shop.yml**: shop categories, items and buy/sell prices. Add an item like `DIAMOND: { buy: 150, sell: 40 }`.
-- Data files (created automatically): `balances.yml`, `auctions.yml`, `homes.yml`, `teams.yml`.
+## Teleporting
+- Homes: `/sethome`, `/home`, `/homes`, `/delhome` — max 3 (more with `servercore.homes.<n>`)
+- `/tpa`, `/tpahere`, `/tpaccept`, `/tpdeny` with clickable buttons
+- `/rtp` (`/wild`): random safe spot 500–5,000 blocks out, 5 min cooldown
+- 3 second warmup that cancels if you move
 
-Run `/servercore reload` after editing config.yml or shop.yml.
+## Teams — `/team`
+create, invite, join, leave, kick, promote, demote, transfer, info, list, chat, sethome, home, pvp, color, rename, disband. Max 8 members. Tags in chat, tab list and scoreboard.
 
-### Scoreboard placeholders
-`<player> <balance> <online> <max> <world> <ping> <kills> <deaths> <listings> <homes> <team> <date> <x> <y> <z>`
+## PvP
+- **Combat tag:** 15s after a hit, actionbar timer, logging out = death, blocks /home /tpa /rtp /team home /shop /sell /ah /vanish
+- **Bounties:** `/bounty set <player> <amount>` (min $100), killer collects (not teammates), `/bounty list`, `/bounty check`
 
-## Notes
-- The plugin has its own economy, so **don't run EssentialsX Economy or Vault economy alongside it**, or players will have two different balances.
-- The scoreboard gives each player their own sidebar. Other plugins that change nametags with scoreboard teams may conflict with it.
-- Auction sales tax is taken from the seller's earnings. Sellers who are offline get paid anyway and see a message when they log in.
+## Leaderboards — `/lb`
+Money, Kills, Deaths, Playtime, Blocks Mined, Blocks Placed, Mobs Killed, Money Made Selling, Money Spent — top 10 + your rank.
+
+## Display
+- **Scoreboard:** TwinksSMP title, balance, kills, deaths, team, bounty, auctions, online. `/sb` to hide.
+- **Tab list:** TwinksSMP header, online, ping, TPS, balance, team tags.
+
+## Chat
+- Filter: swears → `****`, slurs blocked + staff alerted, 1.5s cooldown, no repeats, caps lowered
+- `/rules` — the 14 server rules · `/help` — TwinksSMP command list
+
+## Staff (ops)
+- `/vanish`, `/freeze <player>`, `/invsee <player> [ender]`
+- Command blocker hides /seed, /plugins, /version, /tps, /list, `bukkit:` commands etc. from players
+- `/servercore reload`
+
+## Permissions
+Everyone: shop, sell, auction, balance, pay, baltop, sidebar, home, team, tpa, rtp, bounty, rules, leaderboard, spawner mining.
+Ops only: `servercore.eco`, `servercore.admin`, `servercore.vanish`, `servercore.vanish.see`, `servercore.freeze`, `servercore.invsee`, `servercore.invsee.modify`, `servercore.bounty.admin`, `servercore.spawner.admin`, `servercore.chatfilter.bypass`, `servercore.commandblock.bypass`, `servercore.teleport.bypassdelay`, `servercore.rtp.bypasscooldown`.
+Extra limits: `servercore.homes.<n>`, `servercore.auction.limit.<n>`.
+
+## Files (in `plugins/ServerCore/`)
+- `config.yml` — every message, timer, limit, scoreboard, tab list, filter words, rules, spawner loot
+- `shop.yml` — items and prices
+- Data (auto-saved): `balances.yml`, `auctions.yml`, `homes.yml`, `teams.yml`, `bounties.yml`, `stats.yml`, `spawners.yml`

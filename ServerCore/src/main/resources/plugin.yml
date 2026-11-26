@@ -55,6 +55,51 @@ commands:
     usage: /team help
     aliases: [t, teams, party]
     permission: servercore.team
+  tpa:
+    description: Ask to teleport to a player.
+    usage: /tpa <player>
+    permission: servercore.tpa
+  tpahere:
+    description: Ask a player to teleport to you.
+    usage: /tpahere <player>
+    permission: servercore.tpa
+  tpaccept:
+    description: Accept a teleport request.
+    aliases: [tpyes]
+    permission: servercore.tpa
+  tpdeny:
+    description: Deny a teleport request.
+    aliases: [tpno]
+    permission: servercore.tpa
+  rtp:
+    description: Teleport somewhere random.
+    aliases: [wild, randomtp]
+    permission: servercore.rtp
+  bounty:
+    description: Bounties.
+    usage: /bounty <set|check|list> [player] [amount]
+    aliases: [bounties]
+    permission: servercore.bounty
+  vanish:
+    description: Become invisible to players.
+    aliases: [v]
+    permission: servercore.vanish
+  freeze:
+    description: Freeze a player in place.
+    usage: /freeze <player>
+    aliases: [ss]
+    permission: servercore.freeze
+  invsee:
+    description: Look in a player's inventory.
+    usage: /invsee <player> [ender]
+    permission: servercore.invsee
+  rules:
+    description: Show the server rules.
+    permission: servercore.rules
+  leaderboard:
+    description: Server leaderboards.
+    aliases: [lb, top, leaderboards]
+    permission: servercore.leaderboard
   sidebar:
     description: Toggle your scoreboard.
     aliases: [sb]
@@ -86,6 +131,48 @@ permissions:
     default: true
   servercore.team:
     default: true
+  servercore.spawner.mine:
+    default: true
+  servercore.spawner.eggchange:
+    default: op
+  servercore.tpa:
+    default: true
+  servercore.rtp:
+    default: true
+  servercore.rtp.bypasscooldown:
+    default: op
+  servercore.bounty:
+    default: true
+  servercore.bounty.admin:
+    default: op
+  servercore.vanish:
+    default: op
+  servercore.vanish.others:
+    default: op
+  servercore.vanish.see:
+    default: op
+  servercore.freeze:
+    default: op
+  servercore.freeze.bypass:
+    default: op
+  servercore.invsee:
+    default: op
+  servercore.invsee.modify:
+    default: op
+  servercore.commandblock.bypass:
+    default: op
+  servercore.rules:
+    default: true
+  servercore.leaderboard:
+    default: true
+  servercore.combat.bypass:
+    default: false
+  servercore.chatfilter.bypass:
+    default: op
+  servercore.chatfilter.notify:
+    default: op
+  servercore.spawner.admin:
+    default: op
   servercore.teleport.bypassdelay:
     default: op
   servercore.eco:

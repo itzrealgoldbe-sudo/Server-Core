@@ -1,6 +1,16 @@
 package com.yourserver.servercore;
 
 import com.yourserver.servercore.auction.AuctionCommand;
+import com.yourserver.servercore.bounty.BountyManager;
+import com.yourserver.servercore.chat.ChatFilter;
+import com.yourserver.servercore.chat.TabListManager;
+import com.yourserver.servercore.combat.CombatManager;
+import com.yourserver.servercore.spawners.SpawnerStorage;
+import com.yourserver.servercore.stats.LeaderboardMenu;
+import com.yourserver.servercore.stats.StatsManager;
+import com.yourserver.servercore.staff.StaffManager;
+import com.yourserver.servercore.teleport.RtpCommand;
+import com.yourserver.servercore.teleport.TpaManager;
 import com.yourserver.servercore.auction.AuctionManager;
 import com.yourserver.servercore.economy.Economy;
 import com.yourserver.servercore.economy.EconomyCommands;
@@ -13,6 +23,7 @@ import com.yourserver.servercore.sell.SellMenu;
 import com.yourserver.servercore.sell.SellService;
 import com.yourserver.servercore.shop.ShopCommand;
 import com.yourserver.servercore.shop.ShopManager;
+import com.yourserver.servercore.spawners.SpawnerManager;
 import com.yourserver.servercore.teams.TeamCommand;
 import com.yourserver.servercore.teams.TeamListener;
 import com.yourserver.servercore.teams.TeamManager;
@@ -39,19 +50,38 @@ public final class ServerCore extends JavaPlugin implements Listener {
     private HomeManager homes;
     private TeamManager teams;
     private Teleporter teleporter;
+    private SpawnerManager spawners;
+    private BountyManager bounties;
+    private StaffManager staff;
+    private StatsManager stats;
+    private CombatManager combat;
+    private TabListManager tabList;
+    private ChatFilter chatFilter;
+    private SpawnerStorage spawnerStorage;
 
     @Override
     public void onEnable() {
+        // Replace old config.yml / shop.yml with the ones inside this jar when the jar's are newer.
+        updateResource("config.yml");
+        updateResource("shop.yml");
         saveDefaultConfig();
         Text.init(getConfig());
 
         economy = new Economy(this);
+        spawners = new SpawnerManager(this);
         shop = new ShopManager(this);
         sellService = new SellService(this);
         auctions = new AuctionManager(this);
         homes = new HomeManager(this);
         teams = new TeamManager(this);
         teleporter = new Teleporter(this);
+        bounties = new BountyManager(this);
+        staff = new StaffManager(this);
+        stats = new StatsManager(this);
+        combat = new CombatManager(this);
+        tabList = new TabListManager(this);
+        chatFilter = new ChatFilter(this);
+        spawnerStorage = new SpawnerStorage(this);
         scoreboards = new ScoreboardManager(this);
 
         economy.load();
@@ -59,6 +89,11 @@ public final class ServerCore extends JavaPlugin implements Listener {
         auctions.load();
         homes.load();
         teams.load();
+        bounties.load();
+        stats.load();
+        spawnerStorage.load();
+        spawnerStorage.loadLoot();
+        chatFilter.load();
 
         EconomyCommands ecoCmds = new EconomyCommands(this);
         HomeCommands homeCmds = new HomeCommands(this);
@@ -74,17 +109,45 @@ public final class ServerCore extends JavaPlugin implements Listener {
         register("delhome", homeCmds);
         register("homes", homeCmds);
         register("team", new TeamCommand(this));
+        TpaManager tpa = new TpaManager(this);
+        register("tpa", tpa);
+        register("tpahere", tpa);
+        register("tpaccept", tpa);
+        register("tpdeny", tpa);
+        register("rtp", new RtpCommand(this));
+        register("bounty", bounties);
+        register("vanish", staff);
+        register("freeze", staff);
+        register("invsee", staff);
+        Bukkit.getPluginManager().registerEvents(tpa, this);
+        Bukkit.getPluginManager().registerEvents(bounties, this);
+        Bukkit.getPluginManager().registerEvents(staff, this);
+        Bukkit.getPluginManager().registerEvents(stats, this);
+        Bukkit.getPluginManager().registerEvents(combat, this);
+        Bukkit.getPluginManager().registerEvents(chatFilter, this);
+        register("leaderboard", (sender, cmd, label, args) -> {
+            if (sender instanceof Player p) new LeaderboardMenu(this, p).open(p);
+            else Text.send(sender, "players-only");
+            return true;
+        });
+        Bukkit.getPluginManager().registerEvents(new com.yourserver.servercore.staff.CommandBlocker(this), this);
         register("sidebar", (sender, cmd, label, args) -> {
             if (sender instanceof Player p) Text.send(p, scoreboards.toggle(p) ? "scoreboard-on" : "scoreboard-off");
             else Text.send(sender, "players-only");
+            return true;
+        });
+        register("rules", (sender, cmd, label, args) -> {
+            for (String line : getConfig().getStringList("rules")) sender.sendMessage(Text.parse(line));
             return true;
         });
         register("servercore", (sender, cmd, label, args) -> {
             if (args.length > 0 && args[0].equalsIgnoreCase("reload")) {
                 reloadAll();
                 Text.send(sender, "reloaded");
+            } else if (args.length >= 3 && args[0].equalsIgnoreCase("spawner")) {
+                giveSpawner(sender, args);
             } else {
-                sender.sendMessage(Text.parse("<gold>ServerCore <gray>v" + getPluginMeta().getVersion() + " <dark_gray>- <yellow>/servercore reload"));
+                sender.sendMessage(Text.parse("<gold>ServerCore <gray>v" + getPluginMeta().getVersion() + " <dark_gray>- <yellow>/servercore reload <dark_gray>| <yellow>/servercore spawner <player> <mob> [amount]"));
             }
             return true;
         });
@@ -92,10 +155,16 @@ public final class ServerCore extends JavaPlugin implements Listener {
         Bukkit.getPluginManager().registerEvents(new MenuListener(), this);
         Bukkit.getPluginManager().registerEvents(new TeamListener(this), this);
         Bukkit.getPluginManager().registerEvents(teleporter, this);
+        Bukkit.getPluginManager().registerEvents(spawners, this);
         Bukkit.getPluginManager().registerEvents(this, this);
 
         for (Player p : Bukkit.getOnlinePlayers()) economy.ensureAccount(p.getUniqueId());
         scoreboards.start();
+        stats.start();
+        combat.start();
+        tabList.start();
+        long spawnerTicks = Math.max(5, getConfig().getInt("spawner-stacking.loot-interval-seconds", 30)) * 20L;
+        Bukkit.getScheduler().runTaskTimer(this, spawnerStorage::tick, spawnerTicks, spawnerTicks);
 
         // Expire auctions every minute, autosave data on a timer.
         Bukkit.getScheduler().runTaskTimer(this, auctions::tickExpiry, 20L * 60, 20L * 60);
@@ -123,6 +192,10 @@ public final class ServerCore extends JavaPlugin implements Listener {
         Text.init(getConfig());
         shop.load();
         scoreboards.start();
+        tabList.start();
+        chatFilter.load();
+        spawnerStorage.loadLoot();
+        for (Player p : Bukkit.getOnlinePlayers()) p.updateCommands();
     }
 
     private void saveAll() {
@@ -130,6 +203,36 @@ public final class ServerCore extends JavaPlugin implements Listener {
         if (auctions != null) auctions.save();
         if (homes != null) homes.save();
         if (teams != null) teams.save();
+        if (bounties != null) bounties.save();
+        if (stats != null) stats.save();
+        if (spawnerStorage != null) spawnerStorage.save();
+    }
+
+    /**
+     * If the file on disk has a lower "config-version" than the copy inside the jar,
+     * back up the old one (e.g. shop-old-v1.yml) and write the new one.
+     */
+    private void updateResource(String name) {
+        java.io.File file = new java.io.File(getDataFolder(), name);
+        if (!file.exists()) return;
+        int current = org.bukkit.configuration.file.YamlConfiguration.loadConfiguration(file).getInt("config-version", 0);
+        int bundled;
+        try (java.io.InputStream in = getResource(name)) {
+            if (in == null) return;
+            bundled = org.bukkit.configuration.file.YamlConfiguration.loadConfiguration(
+                    new java.io.InputStreamReader(in, java.nio.charset.StandardCharsets.UTF_8)).getInt("config-version", 0);
+        } catch (java.io.IOException e) {
+            return;
+        }
+        if (bundled <= current) return;
+        java.io.File backup = new java.io.File(getDataFolder(), name.replace(".yml", "-old-v" + current + ".yml"));
+        if (backup.exists()) backup.delete();
+        if (!file.renameTo(backup)) {
+            getLogger().warning("Could not back up " + name + ", leaving it as it is.");
+            return;
+        }
+        saveResource(name, false);
+        getLogger().info("Updated " + name + " to version " + bundled + " (old one saved as " + backup.getName() + ").");
     }
 
     private void register(String name, CommandExecutor executor) {
@@ -165,4 +268,35 @@ public final class ServerCore extends JavaPlugin implements Listener {
     public HomeManager homes() { return homes; }
     public TeamManager teams() { return teams; }
     public Teleporter teleporter() { return teleporter; }
+    public SpawnerManager spawners() { return spawners; }
+    public BountyManager bounties() { return bounties; }
+    public StaffManager staff() { return staff; }
+    public StatsManager stats() { return stats; }
+    public CombatManager combat() { return combat; }
+    public SpawnerStorage spawnerStorage() { return spawnerStorage; }
+
+    /** /servercore spawner <player> <mob> [amount] */
+    private void giveSpawner(org.bukkit.command.CommandSender sender, String[] args) {
+        Player target = Bukkit.getPlayerExact(args[1]);
+        if (target == null) {
+            Text.send(sender, "player-not-found", Text.ph("player", args[1]));
+            return;
+        }
+        org.bukkit.entity.EntityType type = spawners.parse(args[2]);
+        if (type == null) {
+            Text.send(sender, "spawner-bad-mob", Text.ph("mob", args[2]));
+            return;
+        }
+        int amount = 1;
+        if (args.length >= 4) {
+            try {
+                amount = Math.max(1, Math.min(64, Integer.parseInt(args[3])));
+            } catch (NumberFormatException ignored) {}
+        }
+        for (org.bukkit.inventory.ItemStack left : target.getInventory().addItem(spawners.createItem(type, amount)).values()) {
+            target.getWorld().dropItemNaturally(target.getLocation(), left);
+        }
+        Text.send(sender, "spawner-given", Text.ph("player", target.getName()), Text.ph("amount", amount),
+                Text.ph("mob", SpawnerManager.pretty(type)));
+    }
 }

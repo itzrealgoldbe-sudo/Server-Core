@@ -49,7 +49,7 @@ public class SellMenu extends Menu {
             }
         }
         if (amount > 0) {
-            plugin.economy().deposit(player.getUniqueId(), total);
+            plugin.sellService().payout(player, total);
             new SellService.Result(amount, total).report(player);
         }
     }

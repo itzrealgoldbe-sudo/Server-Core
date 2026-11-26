@@ -56,11 +56,17 @@ public class ShopCategoryMenu extends Menu {
         return icon(Material.GOLD_INGOT, "<gold>Your balance", viewer == null ? null : List.of(bal));
     }
 
+    /** The real item a purchase gives (spawners carry their mob type). */
+    private ItemStack product(ShopManager.ShopItem item, int amount) {
+        if (item.spawner() != null) return plugin.spawners().createItem(item.spawner(), amount);
+        return new ItemStack(item.material(), amount);
+    }
+
     private ItemStack display(ShopManager.ShopItem item) {
-        ItemStack stack = new ItemStack(item.material());
+        ItemStack stack = product(item, 1);
         ItemMeta meta = stack.getItemMeta();
         if (meta == null) return stack;
-        List<Component> lore = new ArrayList<>();
+        List<Component> lore = meta.lore() == null ? new ArrayList<>() : new ArrayList<>(meta.lore());
         int stackSize = item.material().getMaxStackSize();
         if (item.canBuy()) {
             lore.addAll(Text.itemLines(plugin.getConfig().getStringList("shop.lore-buy"),
@@ -113,7 +119,7 @@ public class ShopCategoryMenu extends Menu {
             Text.send(player, "not-enough-money", Text.ph("amount", Text.money(cost)));
             return;
         }
-        ItemStack give = new ItemStack(item.material(), amount);
+        ItemStack give = product(item, amount);
         int leftover = player.getInventory().addItem(give).values().stream().mapToInt(ItemStack::getAmount).sum();
         if (leftover > 0) plugin.economy().deposit(id, item.buy() * leftover);
         int bought = amount - leftover;
@@ -121,7 +127,8 @@ public class ShopCategoryMenu extends Menu {
             Text.send(player, "inventory-full");
             return;
         }
-        Text.send(player, "shop-bought", Text.ph("amount", bought), Text.itemName(new ItemStack(item.material())),
+        plugin.stats().add(id, com.yourserver.servercore.stats.StatsManager.Stat.MONEY_SPENT, item.buy() * bought);
+        Text.send(player, "shop-bought", Text.ph("amount", bought), Text.itemName(product(item, 1)),
                 Text.ph("price", Text.money(item.buy() * bought)));
     }
 

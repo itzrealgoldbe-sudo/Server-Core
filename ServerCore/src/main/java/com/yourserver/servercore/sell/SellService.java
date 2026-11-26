@@ -24,6 +24,13 @@ public class SellService {
         this.plugin = plugin;
     }
 
+    /** Pays the player for selling and counts it for the "money made selling" leaderboard. */
+    public void payout(Player player, double amount) {
+        if (amount <= 0) return;
+        plugin.economy().deposit(player.getUniqueId(), amount);
+        plugin.stats().add(player.getUniqueId(), com.yourserver.servercore.stats.StatsManager.Stat.MONEY_EARNED, amount);
+    }
+
     /** Price for the whole stack, or -1 if not sellable. */
     public double worth(ItemStack item) {
         if (item == null || item.getType().isAir()) return -1;
@@ -41,7 +48,7 @@ public class SellService {
         if (worth < 0) return new Result(0, 0);
         int amount = hand.getAmount();
         player.getInventory().setItemInMainHand(null);
-        plugin.economy().deposit(player.getUniqueId(), worth);
+        payout(player, worth);
         return new Result(amount, worth);
     }
 
@@ -57,7 +64,7 @@ public class SellService {
             total += worth;
             inv.setItem(i, null);
         }
-        plugin.economy().deposit(player.getUniqueId(), total);
+        payout(player, total);
         return new Result(amount, total);
     }
 
@@ -81,7 +88,7 @@ public class SellService {
                 inv.setItem(i, item);
             }
         }
-        plugin.economy().deposit(player.getUniqueId(), total);
+        payout(player, total);
         return new Result(amount, total);
     }
 }
