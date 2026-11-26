@@ -1,0 +1,516 @@
+# ServerCore config — all text uses MiniMessage: https://docs.advntr.dev/minimessage/format.html
+prefix: "<dark_gray>[<gold>TwinksSMP</gold>]</dark_gray> "
+
+# How often balances and auctions are saved to disk (they are also saved on shutdown).
+autosave-seconds: 60
+
+economy:
+  starting-balance: 100.0
+  baltop-size: 10
+
+shop:
+  main-title: "<dark_green><bold>TwinksSMP Shop"
+  main-rows: 4
+  filler: GRAY_STAINED_GLASS_PANE
+  # Shown on every item in a category. <price> and <stack> are filled in.
+  lore-buy:
+    - "<gray>Buy: <green>$<price> <dark_gray>each"
+    - "<yellow>Left-click <gray>buy 1 <dark_gray>| <yellow>Shift-left <gray>buy <stack>"
+  lore-sell:
+    - "<gray>Sell: <gold>$<price> <dark_gray>each"
+    - "<yellow>Right-click <gray>sell 1 <dark_gray>| <yellow>Shift-right <gray>sell all"
+
+sell:
+  gui-title: "<dark_green>Put items in, close to sell"
+  # Don't sell items that were renamed (protects named gear from /sell all).
+  ignore-named-items: true
+
+scoreboard:
+  enabled: true
+  update-ticks: 20
+  date-format: "MM/dd/yy"
+  title: "<gradient:gold:yellow><bold>TwinksSMP</bold></gradient>"
+  # Max 15 lines. Placeholders: <player> <balance> <online> <max> <world> <ping>
+  # <kills> <deaths> <listings> <homes> <team> <bounty> <date> <x> <y> <z>
+  lines:
+    - "<dark_gray><date>"
+    - ""
+    - "<white>Player: <yellow><player>"
+    - "<white>Balance: <green>$<balance>"
+    - " "
+    - "<white>Kills: <red><kills>"
+    - "<white>Deaths: <red><deaths>"
+    - "  "
+    - "<white>Team: <team>"
+    - "<white>Bounty: <red>$<bounty>"
+    - "<white>Auctions: <light_purple><listings>"
+    - "<white>Online: <aqua><online>/<max>"
+    - "   "
+    - "<gold>play.yourserver.net"
+
+auction:
+  duration-hours: 48
+  min-price: 1
+  max-price: 1000000000
+  sales-tax-percent: 5        # taken from the seller's earnings
+  listing-fee-percent: 0      # charged to the seller when listing
+  default-max-listings: 5     # override with permission servercore.auction.limit.<number>
+  blacklist:
+    - BEDROCK
+    - BARRIER
+    - COMMAND_BLOCK
+    - STRUCTURE_BLOCK
+  title: "<dark_purple>Auction House <dark_gray>(<page>/<pages>)"
+  mine-title: "<dark_purple>Your Listings <dark_gray>(<page>/<pages>)"
+  confirm-title: "<dark_green>Confirm Purchase"
+  listing-lore:
+    - "<dark_gray>-------------------"
+    - "<gray>Seller: <white><seller>"
+    - "<gray>Price: <green>$<price>"
+    - "<gray>Expires in: <yellow><expires>"
+  buy-hint: "<yellow>Click to buy"
+  cancel-hint: "<red>Click to cancel and get it back"
+
+# Shown with /rules. MiniMessage formatting works here.
+rules:
+  - "<dark_gray><strikethrough>                                        "
+  - "<gold><bold>TwinksSMP Rules"
+  - "<yellow>1. <white>Be respectful. <gray>No harassment, slurs or hate speech."
+  - "<yellow>2. <white>No cheating. <gray>No hacked clients, x-ray, auto-clickers, fly or kill-aura. Optifine/Sodium, shaders and minimaps without entity radar are fine."
+  - "<yellow>3. <white>No exploiting bugs or dupes. <gray>Report them to staff. Using one = ban and wipe."
+  - "<yellow>4. <white>No griefing or stealing <gray>from builds that aren't yours unless the owner says it's okay."
+  - "<yellow>5. <white>Play fair in PvP. <gray>No spawn-killing, trapping new players or killing AFK players."
+  - "<yellow>6. <white>No bounty abuse. <gray>Don't let a friend or alt kill you to collect your own bounty."
+  - "<yellow>7. <white>No scamming. <gray>Honour /pay and /ah deals. Trades outside /ah are at your own risk."
+  - "<yellow>8. <white>No spam or advertising. <gray>No chat flooding, caps spam, or other servers/Discords."
+  - "<yellow>9. <white>Keep it PG-13. <gray>No NSFW builds, skins, names or chat."
+  - "<yellow>10. <white>No lag machines. <gray>Staff may remove laggy farms or redstone."
+  - "<yellow>11. <white>One account per person. <gray>No alts to dodge bans, farm money or claim bounties."
+  - "<yellow>12. <white>Don't log out when frozen. <gray>Logging out counts as admitting to cheating."
+  - "<yellow>13. <white>Listen to staff. <gray>Appeal punishments calmly instead of arguing in chat."
+  - "<yellow>14. <white>Have fun! <gray>Don't ruin the game for others."
+  - "<gray>Punishments: <yellow>warning <dark_gray>→ <gold>mute/temp ban <dark_gray>→ <red>permanent ban"
+  - "<dark_gray><strikethrough>                                        "
+
+combat:
+  enabled: true
+  tag-seconds: 15
+  # Logging out while tagged kills you (only when you quit, not server restarts/kicks).
+  kill-on-logout: true
+  actionbar: "<red><bold>⚔ COMBAT</bold> <gray>- <white><seconds>s <gray>- don't log out!"
+  # Commands you can't use while tagged (also blocks "/team home" etc).
+  blocked-commands:
+    - home
+    - homes
+    - tpa
+    - tpahere
+    - tpaccept
+    - tpyes
+    - rtp
+    - wild
+    - randomtp
+    - team home
+    - t home
+    - party home
+    - ah
+    - auction
+    - auctionhouse
+    - shop
+    - sell
+    - vanish
+
+leaderboard:
+  title: "<dark_gray>Leaderboards"
+
+tablist:
+  enabled: true
+  update-ticks: 20
+  show-team: true
+  team-format: "<gray>[<team><gray>] <white><player>"
+  # Placeholders: <player> <online> <max> <ping> <tps> <balance> <world>
+  header:
+    - ""
+    - "<gradient:gold:yellow><bold>TwinksSMP</bold></gradient>"
+    - "<gray>Welcome, <white><player><gray>!"
+    - ""
+  footer:
+    - ""
+    - "<gray>Online: <white><online><gray>/<white><max>   <gray>Ping: <ping>   <gray>TPS: <tps>"
+    - "<gray>Balance: <green>$<balance>"
+    - ""
+    - "<dark_gray>/shop • /ah • /lb • /rules"
+
+chat-filter:
+  enabled: true
+  # Seconds between messages.
+  cooldown-seconds: 1.5
+  block-duplicates: true
+  # Messages with more capitals than this get turned to lowercase.
+  max-caps-percent: 70
+  # Swears: replaced with ***** (also catches endings like "-ing").
+  censor-words:
+    - fuck
+    - shit
+    - bitch
+    - cunt
+    - dick
+    - pussy
+    - whore
+    - slut
+    - cock
+    - asshole
+    - bastard
+    - motherfucker
+  # Slurs and worse: the whole message is blocked and staff are alerted.
+  # Also catches spacing and swaps like "n 1 g".
+  block-words:
+    - nigger
+    - nigga
+    - faggot
+    - fag
+    - retard
+    - tranny
+    - kys
+    - kill yourself
+
+spawner-stacking:
+  # Placed spawners stack and make loot into storage instead of spawning mobs (like DonutSMP).
+  enabled: true
+  max-stack: 1000
+  loot-interval-seconds: 30
+  mobs-per-cycle-min: 1
+  mobs-per-cycle-max: 4
+  # Only make loot if a player is this close (blocks). 0 = always while the chunk is loaded.
+  player-range: 128
+  # Storage size per spawner in the stack.
+  storage-per-spawner: 1728
+  menu-title: "<dark_gray><mob> Spawner <gray>(x<stack>)"
+  # Per mob: "ITEM min max [chance]" for each mob the spawner "kills".
+  loot:
+    pig: ["PORKCHOP 0 2"]
+    cow: ["BEEF 0 1", "LEATHER 0 1"]
+    sheep: ["MUTTON 0 2", "WHITE_WOOL 0 1"]
+    chicken: ["CHICKEN 0 1", "FEATHER 0 2"]
+    zombie: ["ROTTEN_FLESH 0 2", "IRON_INGOT 1 1 0.025"]
+    skeleton: ["BONE 0 2", "ARROW 0 2"]
+    spider: ["STRING 0 2", "SPIDER_EYE 1 1 0.33"]
+    cave_spider: ["STRING 0 2", "SPIDER_EYE 1 1 0.33"]
+    creeper: ["GUNPOWDER 0 2"]
+    slime: ["SLIME_BALL 0 2"]
+    magma_cube: ["MAGMA_CREAM 0 1"]
+    witch: ["REDSTONE 0 2", "GLOWSTONE_DUST 0 2", "GUNPOWDER 0 2", "SUGAR 0 2", "SPIDER_EYE 0 2"]
+    enderman: ["ENDER_PEARL 0 1"]
+    zombified_piglin: ["ROTTEN_FLESH 0 1", "GOLD_NUGGET 1 3", "GOLD_INGOT 1 1 0.05"]
+    blaze: ["BLAZE_ROD 0 1"]
+    iron_golem: ["IRON_INGOT 3 5", "POPPY 0 2"]
+
+command-blocker:
+  # Stops regular players using commands that reveal server info. Ops (servercore.commandblock.bypass) are never blocked.
+  enabled: true
+  # Looks just like Minecraft's normal error, so players can't tell the command exists.
+  message: "<red>Unknown or incomplete command, see below for error"
+  # Block things like /bukkit:plugins and /minecraft:seed
+  block-namespaced: true
+  blocked:
+    - seed
+    - plugins
+    - pl
+    - version
+    - ver
+    - about
+    - icanhasbukkit
+    - bukkit
+    - paper
+    - spigot
+    - purpur
+    - tps
+    - mspt
+    - timings
+    - spark
+    - debug
+    - me
+    - trigger
+    - datapack
+    - list
+  # Replaces /help and /? for regular players.
+  help:
+    - "<gold><bold>TwinksSMP Commands"
+    - "<yellow>/shop <gray>- buy and sell items"
+    - "<yellow>/sell <gray>- sell items <dark_gray>(/sell hand, /sell all)"
+    - "<yellow>/ah <gray>- auction house"
+    - "<yellow>/bal <gray>| <yellow>/pay <gray>| <yellow>/baltop <gray>- money"
+    - "<yellow>/sethome <gray>| <yellow>/home <gray>| <yellow>/homes <gray>- homes (max 3)"
+    - "<yellow>/tpa <gray>| <yellow>/tpahere <gray>| <yellow>/tpaccept <gray>- teleport to friends"
+    - "<yellow>/rtp <gray>- random teleport"
+    - "<yellow>/team <gray>- teams"
+    - "<yellow>/bounty <gray>- bounties"
+    - "<yellow>/rules <gray>- server rules"
+    - "<yellow>/lb <gray>- leaderboards"
+    - "<yellow>/sb <gray>- hide or show the scoreboard"
+
+tpa:
+  expire-seconds: 60
+  accept-button: "<green><bold>[ACCEPT]"
+  deny-button: "<red><bold>[DENY]"
+
+rtp:
+  # Leave empty to use the player's world (or the main world if they're in the Nether/End).
+  world: ""
+  min-radius: 500
+  max-radius: 5000
+  cooldown-seconds: 300
+  cost: 0
+
+bounty:
+  min-amount: 100
+  broadcast: true
+
+vanish:
+  # Show a fake "left the game" / "joined the game" message when staff vanish/unvanish.
+  fake-join-leave: true
+  fake-leave: "<yellow><player> left the game"
+  fake-join: "<yellow><player> joined the game"
+
+freeze:
+  title: "<red><bold>FROZEN"
+  subtitle: "<gray>A staff member is checking you. Don't log out!"
+  # Commands a frozen player can still use (no slash).
+  allowed-commands: [msg, tell, w, r, reply]
+
+spawners:
+  # Mine spawners and keep the mob type. Needs permission servercore.spawner.mine (everyone by default).
+  allow-mining: true
+  # Need a Silk Touch pickaxe. Without one the spawner won't break, so nobody loses it by accident.
+  require-silk-touch: true
+  # Stop players changing a spawner's mob with a spawn egg (bypass: servercore.spawner.eggchange)
+  block-spawn-egg-change: true
+  item-name: "<yellow><mob> Spawner"
+  item-lore:
+    - "<gray>Place it to spawn <white><mob></white> mobs"
+    - "<dark_gray>Mine with a Silk Touch pickaxe to pick up"
+
+teleport:
+  # Seconds to stand still before /home and /team home teleport. 0 = instant.
+  # Bypass with permission servercore.teleport.bypassdelay
+  delay-seconds: 3
+
+homes:
+  # Max homes per player. Give more with permission servercore.homes.<number> (e.g. servercore.homes.5)
+  default-max: 3
+
+teams:
+  max-members: 8
+  name-min-length: 3
+  name-max-length: 12
+  create-cost: 0
+  invite-expire-seconds: 120
+  default-color: aqua
+  friendly-fire-default: false
+  # Show the team name in front of players' names in chat.
+  chat-tag: true
+  chat-tag-format: "<gray>[<team><gray>] "
+  chat-format: "<dark_aqua>[Team] <aqua><player><gray>: <white><message>"
+  no-team-placeholder: "<gray>None"
+  info:
+    - "<dark_gray>--------- <team> <dark_gray>---------"
+    - "<gray>Owner: <gold><owner>"
+    - "<gray>Officers: <officers>"
+    - "<gray>Members: <members>"
+    - "<gray>Size: <white><size>/<max> <dark_gray>| <gray>PvP: <white><pvp> <dark_gray>| <gray>Home: <white><home>"
+  help:
+    - "<gold><bold>Team Commands"
+    - "<yellow>/team create <name> <gray>- make a team"
+    - "<yellow>/team invite <player> <gray>- invite someone"
+    - "<yellow>/team join [team] <gray>- accept an invite"
+    - "<yellow>/team leave <gray>- leave your team"
+    - "<yellow>/team kick <player> <gray>- remove a member"
+    - "<yellow>/team promote|demote <player> <gray>- officers"
+    - "<yellow>/team transfer <player> <gray>- give ownership"
+    - "<yellow>/team info [team] <gray>| <yellow>/team list"
+    - "<yellow>/team chat [msg] <gray>- team chat (no msg = toggle)"
+    - "<yellow>/team sethome <gray>| <yellow>/team home"
+    - "<yellow>/team pvp <gray>- toggle friendly fire"
+    - "<yellow>/team color <color> <gray>| <yellow>/team rename <name>"
+    - "<yellow>/team disband <gray>- delete the team"
+
+messages:
+  no-permission: "<red>You don't have permission."
+  players-only: "<red>Only players can do that."
+  player-not-found: "<red>Player <white><player></white> has never joined."
+  invalid-amount: "<red>That isn't a valid amount."
+  not-enough-money: "<red>You need <white>$<amount></white> for that."
+  inventory-full: "<red>Your inventory is full."
+  reloaded: "<green>ServerCore reloaded."
+
+  balance: "<gray>Balance: <green>$<amount>"
+  balance-other: "<gray><player>'s balance: <green>$<amount>"
+  paid: "<gray>You paid <yellow><player></yellow> <green>$<amount></green>."
+  received-payment: "<yellow><player></yellow> <gray>paid you <green>$<amount></green>."
+  cannot-pay-self: "<red>You can't pay yourself."
+  eco-set: "<gray>Set <yellow><player></yellow>'s balance to <green>$<amount></green>."
+  eco-give: "<gray>Gave <green>$<amount></green> to <yellow><player></yellow>."
+  eco-take: "<gray>Took <green>$<amount></green> from <yellow><player></yellow>."
+  eco-usage: "<red>Usage: /eco <give|take|set> <player> <amount>"
+  pay-usage: "<red>Usage: /pay <player> <amount>"
+  baltop-header: "<gold><bold>Top Balances"
+  baltop-entry: "<gray><rank>. <yellow><player> <dark_gray>- <green>$<amount>"
+
+  shop-bought: "<gray>Bought <white><amount>x <item></white> for <green>$<price></green>."
+  shop-not-buyable: "<red>That item can't be bought."
+  shop-not-sellable: "<red>That item can't be sold."
+  shop-empty: "<red>The shop has no categories. Check shop.yml."
+
+  sold: "<gray>Sold <white><amount></white> item(s) for <green>$<price></green>."
+  sell-nothing: "<red>You have nothing sellable."
+  sell-usage: "<red>Usage: /sell [hand|all]"
+
+  auction-usage: "<red>Usage: /ah, /ah sell <price>, /ah mine, /ah claim"
+  auction-hold-item: "<red>Hold the item you want to sell."
+  auction-price-range: "<red>Price must be between <white>$<min></white> and <white>$<max></white>."
+  auction-limit: "<red>You can only have <white><limit></white> active listings."
+  auction-blacklisted: "<red>That item can't be auctioned."
+  auction-fee: "<gray>Paid a listing fee of <green>$<amount></green>."
+  auction-listed: "<gray>Listed <white><item></white> for <green>$<price></green>."
+  auction-gone: "<red>That listing is no longer available."
+  auction-own: "<red>You can't buy your own listing. Use /ah mine to cancel it."
+  auction-bought: "<gray>You bought <white><item></white> for <green>$<price></green>."
+  auction-sold-seller: "<yellow><player></yellow> <gray>bought your <white><item></white>. You earned <green>$<amount></green>."
+  auction-sold-offline: "<gray>While you were away your auctions earned <green>$<amount></green>."
+  auction-expired: "<gray>Your <white><item></white> listing expired. Get it back with <yellow>/ah claim</yellow>."
+  auction-cancelled: "<gray>Listing cancelled, item returned."
+  auction-claimed: "<gray>Claimed <white><amount></white> item(s)."
+  auction-claim-none: "<red>You have nothing to claim."
+  auction-claim-pending: "<gray>You have <white><amount></white> item(s) waiting. Use <yellow>/ah claim</yellow>."
+
+  teleport-warmup: "<gray>Teleporting in <yellow><seconds></yellow>s, don't move..."
+  teleport-cancelled: "<red>Teleport cancelled because you moved."
+
+  home-set: "<gray>Home <yellow><home></yellow> set. <dark_gray>(<count>/<max>)"
+  home-limit: "<red>You can only have <white><max></white> homes. Delete one with /delhome <name>."
+  home-invalid-name: "<red>Home names can use letters, numbers, _ and - (max 16)."
+  home-none: "<red>You don't have any homes. Use <yellow>/sethome</yellow>."
+  home-not-found: "<red>No home called <white><home></white>."
+  home-deleted: "<gray>Deleted home <yellow><home></yellow>."
+  home-teleported: "<gray>Teleported to <yellow><home></yellow>."
+  home-world-missing: "<red>That home's world isn't loaded."
+  home-list: "<gray>Homes <dark_gray>(<count>/<max>)<gray>: <homes>"
+  delhome-usage: "<red>Usage: /delhome <name>"
+
+  team-not-in-team: "<red>You're not in a team."
+  team-already-in-team: "<red>You're already in a team. Leave it first."
+  team-not-officer: "<red>Only the owner or officers can do that."
+  team-not-owner: "<red>Only the team owner can do that."
+  team-invalid-name: "<red>Team names must be <min>-<max> letters, numbers or _."
+  team-name-taken: "<red>A team called <white><team></white> already exists."
+  team-created: "<gray>Created team <team><gray>! Invite people with <yellow>/team invite <player></yellow>."
+  team-disbanded: "<red>Team <team> <red>was disbanded."
+  team-player-offline: "<red><player> isn't online."
+  team-target-in-team: "<red><player> is already in a team."
+  team-full: "<red>The team is full (<max> members)."
+  team-invite-sent: "<gray>Invited <yellow><player></yellow>."
+  team-invite-received: "<yellow><player></yellow> <gray>invited you to <team><gray>. <accept>"
+  team-accept-button: "<green><bold>[ACCEPT]"
+  team-no-invite: "<red>You don't have an invite to that team."
+  team-usage-join: "<red>You have several invites. Use /team join <team>."
+  team-usage-player: "<red>Name a player."
+  team-joined: "<yellow><player></yellow> <gray>joined <team><gray>!"
+  team-owner-cannot-leave: "<red>Owners can't leave. Use /team transfer or /team disband."
+  team-left: "<gray>You left <team><gray>."
+  team-member-left: "<yellow><player></yellow> <gray>left the team."
+  team-not-member: "<red><player> isn't in your team."
+  team-cannot-kick: "<red>You can't kick that player."
+  team-kicked: "<yellow><player></yellow> <gray>was kicked from the team."
+  team-you-were-kicked: "<red>You were kicked from <team><red>."
+  team-promoted: "<yellow><player></yellow> <gray>is now an officer."
+  team-demoted: "<yellow><player></yellow> <gray>is no longer an officer."
+  team-transferred: "<yellow><player></yellow> <gray>is the new team owner."
+  team-not-found: "<red>No team or player called <white><team></white>."
+  team-list-empty: "<gray>There are no teams yet."
+  team-list-header: "<gold><bold>Teams <gray>(<count>)"
+  team-list-entry: "<team> <gray>- <white><size></white> members, <green><online></green> online <dark_gray>(owner: <owner>)"
+  team-chat-on: "<green>Team chat on. Your messages only go to your team."
+  team-chat-off: "<red>Team chat off."
+  team-home-set: "<yellow><player></yellow> <gray>set the team home."
+  team-home-none: "<red>Your team has no home. An officer can use /team sethome."
+  team-home-teleported: "<gray>Teleported to your team home."
+  team-pvp-on: "<yellow><player></yellow> <gray>turned friendly fire <red>ON</red>."
+  team-pvp-off: "<yellow><player></yellow> <gray>turned friendly fire <green>OFF</green>."
+  team-bad-color: "<red>Pick a color: <gray><colors>"
+  team-color-changed: "<gray>Team color changed: <team>"
+  team-renamed: "<gray>Team renamed to <team><gray>."
+
+  spawner-need-silk: "<red>You need a <white>Silk Touch pickaxe</white> to mine spawners."
+  spawner-mined: "<gray>Picked up a <yellow><mob> Spawner</yellow>."
+  spawner-egg-blocked: "<red>You can't change spawners with spawn eggs."
+  spawner-bad-mob: "<red>Unknown mob: <white><mob>"
+  spawner-given: "<gray>Gave <yellow><player></yellow> <white><amount>x <mob> Spawner</white>."
+
+  tpa-usage: "<red>Usage: /tpa <player>"
+  tpa-self: "<red>You can't teleport to yourself."
+  tpa-sent: "<gray>Request sent to <yellow><player></yellow>."
+  tpa-received: "<yellow><player></yellow> <gray>wants to teleport to you. <accept> <deny> <dark_gray>(<seconds>s)"
+  tpahere-received: "<yellow><player></yellow> <gray>wants you to teleport to them. <accept> <deny> <dark_gray>(<seconds>s)"
+  tpa-none: "<red>You don't have any teleport requests."
+  tpa-accepted: "<gray>Accepted <yellow><player></yellow>'s request."
+  tpa-accepted-other: "<yellow><player></yellow> <gray>accepted your request."
+  tpa-denied: "<gray>Denied <yellow><player></yellow>'s request."
+  tpa-denied-other: "<yellow><player></yellow> <red>denied your request."
+  tpa-teleported: "<gray>Teleported to <yellow><player></yellow>."
+
+  rtp-searching: "<gray>Finding a safe spot..."
+  rtp-teleported: "<gray>Teleported to <yellow><x>, <z></yellow>."
+  rtp-failed: "<red>Couldn't find a safe spot. Try again."
+  rtp-cooldown: "<red>You can use /rtp again in <white><time></white>."
+
+  bounty-usage: "<red>Usage: /bounty set <player> <amount>, /bounty check <player>, /bounty list"
+  bounty-self: "<red>You can't put a bounty on yourself."
+  bounty-min: "<red>Bounties must be at least <white>$<amount></white>."
+  bounty-placed: "<yellow><player></yellow> <gray>put <green>$<amount></green> on <red><target></red>'s head! <dark_gray>(total $<total>)"
+  bounty-claimed: "<red><player></red> <gray>killed <yellow><target></yellow> and claimed a <green>$<amount></green> bounty!"
+  bounty-teammate: "<red>You can't claim a teammate's bounty."
+  bounty-check: "<yellow><player></yellow><gray>'s bounty: <green>$<amount>"
+  bounty-none: "<red><player> has no bounty."
+  bounty-removed: "<gray>Removed <yellow><player></yellow>'s bounty."
+  bounty-list-empty: "<gray>There are no bounties right now."
+  bounty-list-header: "<red><bold>Top Bounties"
+  bounty-list-entry: "<gray><rank>. <yellow><player> <dark_gray>- <green>$<amount>"
+
+  vanish-on: "<green>You are now vanished."
+  vanish-off: "<red>You are no longer vanished."
+  vanish-on-other: "<gray>Vanished <yellow><player></yellow>."
+  vanish-off-other: "<gray>Unvanished <yellow><player></yellow>."
+  vanish-still: "<gray>You are still vanished."
+
+  freeze-usage: "<red>Usage: /freeze <player>"
+  freeze-frozen: "<gray>Froze <yellow><player></yellow>. Run it again to unfreeze."
+  freeze-unfrozen: "<gray>Unfroze <yellow><player></yellow>."
+  freeze-cannot: "<red>You can't freeze <player>."
+  freeze-you-frozen: "<red><bold>You have been frozen.</bold> <gray>Don't log out or you may be banned."
+  freeze-you-unfrozen: "<green>You have been unfrozen."
+  freeze-no-commands: "<red>You can't use commands while frozen."
+  freeze-logout: "<red><bold>!</bold> <yellow><player></yellow> <red>logged out while frozen!"
+
+  invsee-usage: "<red>Usage: /invsee <player> [ender]"
+  invsee-open: "<gray>Viewing <yellow><player></yellow>'s inventory."
+  invsee-ender: "<gray>Viewing <yellow><player></yellow>'s ender chest."
+
+  teleport-cancelled-combat: "<red>Teleport cancelled, you're in combat."
+  combat-tagged: "<red>You're in combat! <gray>Don't log out or you'll die."
+  combat-untagged: "<green>You're no longer in combat."
+  combat-command-blocked: "<red>You can't use that in combat."
+  combat-logged: "<red><player> logged out in combat and died."
+
+  chat-slow-down: "<red>Slow down! You're sending messages too fast."
+  chat-duplicate: "<red>Don't repeat the same message."
+  chat-blocked: "<red>Your message was blocked for inappropriate language."
+  chat-blocked-staff: "<dark_red>[Filter] <red><player>: <gray><message>"
+
+  spawner-not-yours: "<red>That spawner belongs to someone else."
+  spawner-not-empty: "<red>Sell or take the loot inside first (right-click the spawner)."
+  spawner-wrong-type: "<red>You can only stack <white><mob></white> spawners here."
+  spawner-max-stack: "<red>This spawner is full (<max> max)."
+  spawner-stacked: "<gray>Added <white><amount></white>. This <yellow><mob> Spawner</yellow> is now <white>x<stack></white>."
+  spawner-mined-stack: "<gray>Picked up <white><amount>x <mob> Spawner</white>."
+
+  scoreboard-on: "<green>Scoreboard shown."
+  scoreboard-off: "<red>Scoreboard hidden."

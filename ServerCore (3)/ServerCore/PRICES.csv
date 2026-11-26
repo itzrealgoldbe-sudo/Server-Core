@@ -1,0 +1,335 @@
+Category,Item,Buy ($),Sell ($)
+PvP Gear,Totem Of Undying,25000,1000
+PvP Gear,Golden Apple,2500,
+PvP Gear,Enchanted Golden Apple,100000,
+PvP Gear,Ender Pearl,105,35
+PvP Gear,Ender Chest,2500,
+PvP Gear,Shulker Box,3000,
+PvP Gear,Obsidian,60,10
+PvP Gear,Arrow,3,1
+PvP Gear,Experience Bottle,60,
+PvP Gear,Cobweb,50,
+Building Blocks,Dirt,2,0.25
+Building Blocks,Grass Block,5,
+Building Blocks,Coarse Dirt,3,
+Building Blocks,Cobblestone,2,0.5
+Building Blocks,Stone,3,0.75
+Building Blocks,Smooth Stone,5,
+Building Blocks,Stone Bricks,5,
+Building Blocks,Mossy Cobblestone,6,
+Building Blocks,Andesite,3,0.5
+Building Blocks,Diorite,3,0.5
+Building Blocks,Granite,3,0.5
+Building Blocks,Polished Andesite,5,
+Building Blocks,Polished Diorite,5,
+Building Blocks,Polished Granite,5,
+Building Blocks,Cobbled Deepslate,3,0.5
+Building Blocks,Deepslate Bricks,6,
+Building Blocks,Deepslate Tiles,6,
+Building Blocks,Tuff,4,
+Building Blocks,Calcite,5,
+Building Blocks,Sand,3,0.75
+Building Blocks,Red Sand,4,0.75
+Building Blocks,Gravel,3,0.5
+Building Blocks,Clay,8,
+Building Blocks,Bricks,10,
+Building Blocks,Mud Bricks,8,
+Building Blocks,Sandstone,8,
+Building Blocks,Smooth Sandstone,10,
+Building Blocks,Red Sandstone,10,
+Building Blocks,Glass,6,
+Building Blocks,Obsidian,60,10
+Building Blocks,Prismarine,20,
+Building Blocks,Prismarine Bricks,25,
+Building Blocks,Dark Prismarine,30,
+Building Blocks,Sea Lantern,40,
+Building Blocks,Ice,10,
+Building Blocks,Packed Ice,30,
+Building Blocks,Snow Block,6,
+Wood,Oak Log,8,2
+Wood,Spruce Log,8,2
+Wood,Birch Log,8,2
+Wood,Jungle Log,8,2
+Wood,Acacia Log,8,2
+Wood,Dark Oak Log,8,2
+Wood,Mangrove Log,8,2
+Wood,Cherry Log,8,2
+Wood,Pale Oak Log,8,2
+Wood,Crimson Stem,10,2
+Wood,Warped Stem,10,2
+Wood,Bamboo Block,8,
+Wood,Oak Planks,2,
+Wood,Spruce Planks,2,
+Wood,Birch Planks,2,
+Wood,Jungle Planks,2,
+Wood,Acacia Planks,2,
+Wood,Dark Oak Planks,2,
+Wood,Mangrove Planks,2,
+Wood,Cherry Planks,2,
+Wood,Pale Oak Planks,2,
+Wood,Crimson Planks,2,
+Wood,Warped Planks,2,
+Wood,Bamboo Planks,2,
+Wood,Stick,1,
+Colored Blocks,White Concrete,6,
+Colored Blocks,Light Gray Concrete,6,
+Colored Blocks,Gray Concrete,6,
+Colored Blocks,Black Concrete,6,
+Colored Blocks,Brown Concrete,6,
+Colored Blocks,Red Concrete,6,
+Colored Blocks,Orange Concrete,6,
+Colored Blocks,Yellow Concrete,6,
+Colored Blocks,Lime Concrete,6,
+Colored Blocks,Green Concrete,6,
+Colored Blocks,Cyan Concrete,6,
+Colored Blocks,Light Blue Concrete,6,
+Colored Blocks,Blue Concrete,6,
+Colored Blocks,Purple Concrete,6,
+Colored Blocks,Magenta Concrete,6,
+Colored Blocks,Pink Concrete,6,
+Colored Blocks,White Wool,10,2
+Colored Blocks,Light Gray Wool,10,
+Colored Blocks,Gray Wool,10,
+Colored Blocks,Black Wool,10,
+Colored Blocks,Brown Wool,10,
+Colored Blocks,Red Wool,10,
+Colored Blocks,Orange Wool,10,
+Colored Blocks,Yellow Wool,10,
+Colored Blocks,Lime Wool,10,
+Colored Blocks,Green Wool,10,
+Colored Blocks,Cyan Wool,10,
+Colored Blocks,Light Blue Wool,10,
+Colored Blocks,Blue Wool,10,
+Colored Blocks,Purple Wool,10,
+Colored Blocks,Magenta Wool,10,
+Colored Blocks,Pink Wool,10,
+Colored Blocks,White Stained Glass,8,
+Colored Blocks,Light Gray Stained Glass,8,
+Colored Blocks,Gray Stained Glass,8,
+Colored Blocks,Black Stained Glass,8,
+Colored Blocks,Brown Stained Glass,8,
+Colored Blocks,Red Stained Glass,8,
+Colored Blocks,Orange Stained Glass,8,
+Colored Blocks,Yellow Stained Glass,8,
+Colored Blocks,Lime Stained Glass,8,
+Colored Blocks,Green Stained Glass,8,
+Colored Blocks,Cyan Stained Glass,8,
+Colored Blocks,Light Blue Stained Glass,8,
+Colored Blocks,Blue Stained Glass,8,
+Colored Blocks,Purple Stained Glass,8,
+Colored Blocks,Magenta Stained Glass,8,
+Colored Blocks,Pink Stained Glass,8,
+Colored Blocks,White Terracotta,8,
+Colored Blocks,Light Gray Terracotta,8,
+Colored Blocks,Gray Terracotta,8,
+Colored Blocks,Black Terracotta,8,
+Colored Blocks,Brown Terracotta,8,
+Colored Blocks,Red Terracotta,8,
+Colored Blocks,Orange Terracotta,8,
+Colored Blocks,Yellow Terracotta,8,
+Colored Blocks,Lime Terracotta,8,
+Colored Blocks,Green Terracotta,8,
+Colored Blocks,Cyan Terracotta,8,
+Colored Blocks,Light Blue Terracotta,8,
+Colored Blocks,Blue Terracotta,8,
+Colored Blocks,Purple Terracotta,8,
+Colored Blocks,Magenta Terracotta,8,
+Colored Blocks,Pink Terracotta,8,
+Ores & Minerals,Coal,12,3
+Ores & Minerals,Coal Block,108,27
+Ores & Minerals,Raw Copper,,2
+Ores & Minerals,Copper Ingot,10,3
+Ores & Minerals,Raw Iron,,5
+Ores & Minerals,Iron Ingot,25,7
+Ores & Minerals,Iron Block,225,63
+Ores & Minerals,Raw Gold,,9
+Ores & Minerals,Gold Ingot,40,12
+Ores & Minerals,Gold Block,360,108
+Ores & Minerals,Redstone,6,1.5
+Ores & Minerals,Redstone Block,54,13.5
+Ores & Minerals,Lapis Lazuli,10,3
+Ores & Minerals,Lapis Block,90,27
+Ores & Minerals,Amethyst Shard,15,4
+Ores & Minerals,Quartz,12,3
+Ores & Minerals,Emerald,100,30
+Ores & Minerals,Emerald Block,900,270
+Ores & Minerals,Diamond,250,75
+Ores & Minerals,Diamond Block,2250,675
+Ores & Minerals,Ancient Debris,1200,350
+Ores & Minerals,Netherite Scrap,,360
+Ores & Minerals,Netherite Ingot,6000,1500
+Farming,Wheat Seeds,2,0.5
+Farming,Wheat,15,5
+Farming,Hay Block,135,45
+Farming,Carrot,12,4
+Farming,Potato,12,4
+Farming,Beetroot,12,4
+Farming,Beetroot Seeds,2,0.5
+Farming,Pumpkin,45,15
+Farming,Melon Slice,9,3
+Farming,Sugar Cane,12,6
+Farming,Cactus,12,4
+Farming,Bamboo,5,1.5
+Farming,Cocoa Beans,15,5
+Farming,Sweet Berries,9,3
+Farming,Kelp,5,1.5
+Farming,Nether Wart,18,6
+Farming,Brown Mushroom,12,4
+Farming,Red Mushroom,12,4
+Farming,Bone Meal,10,
+Farming,Oak Sapling,15,
+Farming,Spruce Sapling,15,
+Farming,Birch Sapling,15,
+Farming,Jungle Sapling,15,
+Farming,Acacia Sapling,15,
+Farming,Dark Oak Sapling,15,
+Farming,Cherry Sapling,20,
+Food,Bread,15,
+Food,Apple,10,3
+Food,Cooked Beef,35,
+Food,Cooked Porkchop,20,
+Food,Cooked Chicken,25,
+Food,Cooked Mutton,15,
+Food,Baked Potato,12,
+Food,Golden Carrot,60,
+Food,Pumpkin Pie,25,
+Food,Cake,80,
+Food,Beef,,4
+Food,Porkchop,,4
+Food,Chicken,,3
+Food,Mutton,,3
+Food,Rabbit,,4
+Food,Cod,,3
+Food,Salmon,,4
+Food,Potato,12,4
+Food,Carrot,12,4
+Food,Sweet Berries,9,3
+Mob Drops,Rotten Flesh,,5
+Mob Drops,Bone,,5
+Mob Drops,String,10,4
+Mob Drops,Spider Eye,,4
+Mob Drops,Gunpowder,30,10
+Mob Drops,Arrow,3,1
+Mob Drops,Leather,15,5
+Mob Drops,Feather,6,2
+Mob Drops,Egg,3,1
+Mob Drops,Ink Sac,9,3
+Mob Drops,Glow Ink Sac,15,5
+Mob Drops,Slime Ball,36,12
+Mob Drops,Ender Pearl,105,35
+Mob Drops,Blaze Rod,120,40
+Mob Drops,Magma Cream,75,25
+Mob Drops,Ghast Tear,,50
+Mob Drops,Phantom Membrane,45,15
+Mob Drops,Prismarine Shard,10,3
+Mob Drops,Prismarine Crystals,12,4
+Mob Drops,Rabbit Hide,,3
+Mob Drops,Wither Skeleton Skull,3000,800
+Mob Drops,Nether Star,25000,6000
+Redstone,Redstone Torch,8,
+Redstone,Repeater,25,
+Redstone,Comparator,50,
+Redstone,Piston,40,
+Redstone,Sticky Piston,70,
+Redstone,Observer,50,
+Redstone,Hopper,150,
+Redstone,Dispenser,40,
+Redstone,Dropper,30,
+Redstone,Lever,3,
+Redstone,Stone Button,2,
+Redstone,Stone Pressure Plate,4,
+Redstone,Redstone Lamp,40,
+Redstone,Daylight Detector,60,
+Redstone,Target,30,
+Redstone,Tripwire Hook,15,
+Redstone,Slime Block,225,
+Redstone,Honey Block,100,
+Redstone,Rail,8,
+Redstone,Powered Rail,60,
+Redstone,Minecart,120,
+Redstone,Tnt,100,
+Nether,Netherrack,2,0.25
+Nether,Soul Sand,8,1
+Nether,Soul Soil,8,1
+Nether,Nether Bricks,10,
+Nether,Red Nether Bricks,15,
+Nether,Glowstone Dust,8,2
+Nether,Glowstone,32,8
+Nether,Magma Block,15,3
+Nether,Blackstone,4,0.5
+Nether,Polished Blackstone Bricks,8,
+Nether,Basalt,4,0.5
+Nether,Crying Obsidian,80,15
+Nether,Shroomlight,25,5
+Nether,Quartz Block,48,
+Nether,Crimson Nylium,10,
+Nether,Warped Nylium,10,
+Nether,Blaze Rod,120,40
+Nether,Nether Wart,18,6
+Nether,Magma Cream,75,25
+Nether,Quartz,12,3
+The End,End Stone,5,1
+The End,End Stone Bricks,8,
+The End,Purpur Block,12,
+The End,Chorus Fruit,5,1
+The End,End Rod,30,
+The End,Shulker Shell,,150
+The End,Dragon Breath,200,40
+Decoration,Torch,2,
+Decoration,Lantern,20,
+Decoration,Soul Lantern,20,
+Decoration,Campfire,30,
+Decoration,Bookshelf,60,
+Decoration,Chest,15,
+Decoration,Barrel,15,
+Decoration,Crafting Table,8,
+Decoration,Furnace,10,
+Decoration,Smoker,30,
+Decoration,Blast Furnace,60,
+Decoration,Glass Pane,3,
+Decoration,Ladder,3,
+Decoration,Scaffolding,5,
+Decoration,Item Frame,20,
+Decoration,Glow Item Frame,40,
+Decoration,Painting,15,
+Decoration,Flower Pot,6,
+Decoration,Moss Block,8,
+Decoration,Oak Leaves,3,
+Decoration,Poppy,3,0.5
+Decoration,Dandelion,3,
+Decoration,Sunflower,6,
+Decoration,Lily Pad,5,
+Decoration,Chain,10,
+Decoration,Bell,300,
+Special,Experience Bottle,60,
+Special,Name Tag,500,
+Special,Saddle,400,
+Special,Lead,60,
+Special,Book,20,
+Special,Enchanting Table,1500,
+Special,Anvil,800,
+Special,Brewing Stand,200,
+Special,Elytra,75000,
+Special,Trident,8000,
+Special,Heart Of The Sea,5000,
+Special,Beacon,50000,
+Special,Sponge,300,
+Spawners,Pig Spawner,25000,
+Spawners,Cow Spawner,25000,
+Spawners,Sheep Spawner,25000,
+Spawners,Chicken Spawner,20000,
+Spawners,Zombie Spawner,40000,
+Spawners,Skeleton Spawner,50000,
+Spawners,Spider Spawner,40000,
+Spawners,Cave Spider Spawner,40000,
+Spawners,Creeper Spawner,75000,
+Spawners,Slime Spawner,90000,
+Spawners,Magma Cube Spawner,90000,
+Spawners,Witch Spawner,120000,
+Spawners,Enderman Spawner,125000,
+Spawners,Zombified Piglin Spawner,125000,
+Spawners,Blaze Spawner,150000,
+Spawners,Iron Golem Spawner,250000,
+Sell-only extras,Flint,,0.5
+Sell-only extras,Sugar,,1
+Sell-only extras,Gold Nugget,,4
