@@ -1,0 +1,26 @@
+name: Build plugin
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ServerCore
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+          cache-dependency-path: ServerCore/pom.xml
+      - name: Build jar
+        run: mvn -B package
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ServerCore-jar
+          path: ServerCore/target/ServerCore-*.jar
