@@ -19,13 +19,13 @@ public class LeaderboardMenu extends Menu {
 
     private static final List<Board> BOARDS = List.of(
             new Board(Stat.MONEY, Material.GOLD_BLOCK, "<gold><bold>Money"),
-            new Board(Stat.KILLS, Material.WITHER_SKELETON_SKULL, "<red><bold>Kills"),
-            new Board(Stat.DEATHS, Material.SKELETON_SKULL, "<gray><bold>Deaths"),
-            new Board(Stat.PLAYTIME, Material.CLOCK, "<aqua><bold>Playtime"),
-            new Board(Stat.BLOCKS_MINED, Material.DIAMOND_ORE, "<blue><bold>Blocks Mined"),
-            new Board(Stat.BLOCKS_PLACED, Material.BRICKS, "<yellow><bold>Blocks Placed"),
-            new Board(Stat.MOBS_KILLED, Material.ZOMBIE_HEAD, "<dark_green><bold>Mobs Killed"),
-            new Board(Stat.MONEY_EARNED, Material.EMERALD, "<green><bold>Money Made Selling"),
+            new Board(Stat.KILLS, Material.WITHER_SKELETON_SKULL, "<gold><bold>Kills"),
+            new Board(Stat.DEATHS, Material.SKELETON_SKULL, "<gold><bold>Deaths"),
+            new Board(Stat.PLAYTIME, Material.CLOCK, "<gold><bold>Playtime"),
+            new Board(Stat.BLOCKS_MINED, Material.DIAMOND_ORE, "<gold><bold>Blocks Mined"),
+            new Board(Stat.BLOCKS_PLACED, Material.BRICKS, "<gold><bold>Blocks Placed"),
+            new Board(Stat.MOBS_KILLED, Material.ZOMBIE_HEAD, "<gold><bold>Mobs Killed"),
+            new Board(Stat.MONEY_EARNED, Material.EMERALD, "<gold><bold>Money Made Selling"),
             new Board(Stat.MONEY_SPENT, Material.GOLD_INGOT, "<gold><bold>Money Spent in Shop"));
 
     public LeaderboardMenu(ServerCore plugin, Player viewer) {

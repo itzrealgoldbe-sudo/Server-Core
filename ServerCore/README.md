@@ -15,11 +15,11 @@ After updating, delete `plugins/ServerCore/config.yml` and `shop.yml` once so th
 - Start with $100. `/bal [player]`, `/pay <player> <amount>` (`5k`, `2.5m` work), `/baltop`
 - Admin: `/eco give|take|set <player> <amount>`
 
-## Shop — `/shop`
-- 14 categories, 331 items: PvP Gear, Building Blocks, Wood, Colored Blocks, Ores, Farming, Food, Mob Drops, Redstone, Nether, End, Decoration, Special, Spawners
+## Shop — `/shop` (farm economy)
+- 6 categories, 119 items: PvP Gear, Farming, Food, Mob Drops, Wood, Redstone
+- Every item in the shop can be sold back; ores, totems, blaze rods etc. are not for sale but still sell with `/sell`
+- Sea pickles: buy $20, sell $5 (pickle farms)
 - Left-click buy 1 · Shift-left buy a stack · Right-click sell 1 · Shift-right sell all
-- PvP Gear: Totem $25k, Golden Apple $2.5k, Enchanted Golden Apple $100k, Ender Pearl $105, Ender Chest $2.5k, Shulker Box $3k, Obsidian $60
-- No end crystals, respawn anchors, shulker shells, or ghast tears for sale
 - Nothing can be bought, crafted and sold for profit
 
 ## Selling
@@ -28,7 +28,7 @@ After updating, delete `plugins/ServerCore/config.yml` and `shop.yml` once so th
 - Renamed items are never sold
 
 ## Spawners
-- 16 in the shop, $20k (chicken) to $250k (iron golem)
+- Not sold in the shop: get them from dungeons (Silk Touch) or chat-game/admin prizes
 - Stack by right-clicking a spawner with the same type (crouch = whole stack), up to 1,000
 - Stacked spawners make loot into storage every 30s (player within 128 blocks) instead of spawning mobs
 - Right-click a spawner: take items, **SELL ALL**, or take everything
@@ -44,7 +44,7 @@ After updating, delete `plugins/ServerCore/config.yml` and `shop.yml` once so th
 ## Teleporting
 - Homes: `/sethome`, `/home`, `/homes`, `/delhome` — max 3 (more with `servercore.homes.<n>`)
 - `/tpa`, `/tpahere`, `/tpaccept`, `/tpdeny` with clickable buttons
-- `/rtp` (`/wild`): random safe spot 500–5,000 blocks out, 5 min cooldown
+- `/rtp` (`/wild`): random safe spot 500–5,000 blocks out, 10 second cooldown
 - 3 second warmup that cancels if you move
 
 ## Teams — `/team`
@@ -54,12 +54,19 @@ create, invite, join, leave, kick, promote, demote, transfer, info, list, chat, 
 - **Combat tag:** 15s after a hit, actionbar timer, logging out = death, blocks /home /tpa /rtp /team home /shop /sell /ah /vanish
 - **Bounties:** `/bounty set <player> <amount>` (min $100), killer collects (not teammates), `/bounty list`, `/bounty check`
 
+## Chat games
+Every 15 minutes (2+ players online) a question pops up in chat: math, unscramble or Minecraft trivia. First right answer wins.
+- Easy: $500, 16 golden carrots, 4 pearls or 16 iron
+- Medium: $2,500, 5 diamonds, 3 golden apples or 32 XP bottles
+- Hard: $10,000, a totem, an enchanted golden apple or a netherite ingot
+- Admin: `/chatgame start [easy|medium|hard]`, `/chatgame stop`
+
 ## Leaderboards — `/lb`
 Money, Kills, Deaths, Playtime, Blocks Mined, Blocks Placed, Mobs Killed, Money Made Selling, Money Spent — top 10 + your rank.
 
 ## Display
 - **Scoreboard:** TwinksSMP title, balance, kills, deaths, team, bounty, auctions, online. `/sb` to hide.
-- **Tab list:** TwinksSMP header, online, ping, TPS, balance, team tags.
+- **Tab list:** TwinksSMP header, online, ping, TPS, balance. Every team gets its own color.
 
 ## Chat
 - Filter: swears → `****`, slurs blocked + staff alerted, 1.5s cooldown, no repeats, caps lowered

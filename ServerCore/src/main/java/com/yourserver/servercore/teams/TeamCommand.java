@@ -335,7 +335,7 @@ public class TeamCommand implements TabExecutor {
     }
 
     public static void sendTeamChat(ServerCore plugin, Team team, Player from, Component message) {
-        Component line = Text.parse(plugin.getConfig().getString("teams.chat-format", "<aqua>[Team] <player>: <message>"),
+        Component line = Text.parse(plugin.getConfig().getString("teams.chat-format", "<yellow>[Team] <player>: <message>"),
                 Text.ph("player", from.getName()), Text.comp("team", team.displayTag()), Text.comp("message", message));
         for (UUID id : team.members()) {
             Player m = Bukkit.getPlayer(id);
@@ -377,6 +377,10 @@ public class TeamCommand implements TabExecutor {
         NamedTextColor color = colorName == null ? null : NamedTextColor.NAMES.value(colorName.toLowerCase(Locale.ROOT));
         if (color == null) {
             Text.send(p, "team-bad-color", Text.ph("colors", String.join(", ", NamedTextColor.NAMES.keys())));
+            return;
+        }
+        if (tm().colorTaken(color, t)) {
+            Text.send(p, "team-color-taken");
             return;
         }
         t.color(color);

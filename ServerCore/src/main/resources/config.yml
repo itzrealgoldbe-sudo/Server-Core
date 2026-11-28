@@ -1,5 +1,5 @@
 # Don't change this number. The plugin uses it to update this file automatically.
-config-version: 2
+config-version: 3
 
 # ServerCore config — all text uses MiniMessage: https://docs.advntr.dev/minimessage/format.html
 prefix: "<dark_gray>[<gold>TwinksSMP</gold>]</dark_gray> "
@@ -12,8 +12,8 @@ economy:
   baltop-size: 10
 
 shop:
-  main-title: "<dark_green><bold>TwinksSMP Shop"
-  main-rows: 4
+  main-title: "<gold><bold>TwinksSMP Shop"
+  main-rows: 3
   filler: GRAY_STAINED_GLASS_PANE
   # Shown on every item in a category. <price> and <stack> are filled in.
   lore-buy:
@@ -24,7 +24,7 @@ shop:
     - "<yellow>Right-click <gray>sell 1 <dark_gray>| <yellow>Shift-right <gray>sell all"
 
 sell:
-  gui-title: "<dark_green>Put items in, close to sell"
+  gui-title: "<gold>Put items in, close to sell"
   # Don't sell items that were renamed (protects named gear from /sell all).
   ignore-named-items: true
 
@@ -32,23 +32,22 @@ scoreboard:
   enabled: true
   update-ticks: 20
   date-format: "MM/dd/yy"
-  title: "<gradient:gold:yellow><bold>TwinksSMP</bold></gradient>"
+  title: "<gradient:#FFAA00:#FFE066><bold>TwinksSMP</bold></gradient>"
   # Max 15 lines. Placeholders: <player> <balance> <online> <max> <world> <ping>
   # <kills> <deaths> <listings> <homes> <team> <bounty> <date> <x> <y> <z>
   lines:
     - "<dark_gray><date>"
     - ""
-    - "<white>Player: <yellow><player>"
-    - "<white>Balance: <green>$<balance>"
+    - "<gold><bold>» </bold><yellow><player>"
+    - "<gray> Balance <green>$<balance>"
+    - "<gray> Team <team>"
     - " "
-    - "<white>Kills: <red><kills>"
-    - "<white>Deaths: <red><deaths>"
+    - "<gold><bold>» </bold><yellow>Stats"
+    - "<gray> Kills <white><kills>"
+    - "<gray> Deaths <white><deaths>"
+    - "<gray> Bounty <red>$<bounty>"
     - "  "
-    - "<white>Team: <team>"
-    - "<white>Bounty: <red>$<bounty>"
-    - "<white>Auctions: <light_purple><listings>"
-    - "<white>Online: <aqua><online>/<max>"
-    - "   "
+    - "<gray>Online <yellow><online><dark_gray>/<gray><max>"
     - "<gold>play.yourserver.net"
 
 auction:
@@ -63,9 +62,9 @@ auction:
     - BARRIER
     - COMMAND_BLOCK
     - STRUCTURE_BLOCK
-  title: "<dark_purple>Auction House <dark_gray>(<page>/<pages>)"
-  mine-title: "<dark_purple>Your Listings <dark_gray>(<page>/<pages>)"
-  confirm-title: "<dark_green>Confirm Purchase"
+  title: "<gold>Auction House <dark_gray>(<page>/<pages>)"
+  mine-title: "<gold>Your Listings <dark_gray>(<page>/<pages>)"
+  confirm-title: "<gold>Confirm Purchase"
   listing-lore:
     - "<dark_gray>-------------------"
     - "<gray>Seller: <white><seller>"
@@ -122,6 +121,75 @@ combat:
     - sell
     - vanish
 
+chat-games:
+  # A question pops up in chat. First correct answer wins. Harder tier = better prize.
+  enabled: true
+  interval-minutes: 15
+  answer-seconds: 60
+  # Only run when at least this many players are online.
+  min-players: 2
+  announce:
+    - "<dark_gray><strikethrough>                                        "
+    - "<gold><bold>CHAT GAME</bold> <dark_gray>» <tier>"
+    - "<white><question>"
+    - "<gray>Prize: <yellow><reward> <dark_gray>• <gray><seconds>s to answer"
+    - "<dark_gray><strikethrough>                                        "
+  winner: "<gold><bold>CHAT GAME</bold> <dark_gray>» <yellow><player> <gray>got it in <white><seconds>s <gray>(<white><answer><gray>) and won <yellow><reward><gray>!"
+  no-winner: "<gold><bold>CHAT GAME</bold> <dark_gray>» <gray>Nobody got it. The answer was <white><answer><gray>."
+  # Prizes: "item MATERIAL amount" or "money amount". One is picked at random.
+  tiers:
+    easy:
+      name: "<green>Easy"
+      chance: 50
+      rewards:
+        - "money 500"
+        - "item GOLDEN_CARROT 16"
+        - "item ENDER_PEARL 4"
+        - "item IRON_INGOT 16"
+    medium:
+      name: "<yellow>Medium"
+      chance: 35
+      rewards:
+        - "money 2500"
+        - "item DIAMOND 5"
+        - "item GOLDEN_APPLE 3"
+        - "item EXPERIENCE_BOTTLE 32"
+    hard:
+      name: "<red>Hard"
+      chance: 15
+      rewards:
+        - "money 10000"
+        - "item TOTEM_OF_UNDYING 1"
+        - "item ENCHANTED_GOLDEN_APPLE 1"
+        - "item NETHERITE_INGOT 1"
+  # Words to unscramble.
+  words:
+    easy: [sword, apple, stone, arrow, torch, steak, bread, totem, pearl, wheat]
+    medium: [diamond, emerald, obsidian, skeleton, enderman, redstone, creeper, pickaxe]
+    hard: [enchantment, cartographer, protection, efficiency, unbreaking, netherite, sharpness]
+  # Trivia: "question|answer" (extra accepted answers after a /).
+  trivia:
+    easy:
+      - "What mob explodes and drops gunpowder?|creeper"
+      - "What item do you use to tame a wolf?|bone/bones"
+      - "What block is a nether portal frame made of?|obsidian"
+      - "How many iron ingots make one iron block?|9/nine"
+      - "What mob drops ender pearls?|enderman/endermen"
+    medium:
+      - "How many obsidian does the smallest nether portal need (no corners)?|10/ten"
+      - "What do you combine with blaze powder to make an Eye of Ender?|ender pearl/enderpearl"
+      - "What mob drops blaze rods?|blaze/blazes"
+      - "How many ender pearls fit in one stack?|16/sixteen"
+      - "What mob can drop a trident?|drowned"
+      - "What block do sea pickles need under them to grow with bone meal?|coral/coral block"
+    hard:
+      - "What is the max level of Sharpness?|5/v/five"
+      - "What is the max level of Protection?|4/iv/four"
+      - "How many netherite scrap make one netherite ingot?|4/four"
+      - "What mob drops a totem of undying?|evoker/evokers"
+      - "How many eyes of ender fill a whole end portal?|12/twelve"
+      - "How much health does the Ender Dragon have?|200"
+
 leaderboard:
   title: "<dark_gray>Leaderboards"
 
@@ -129,11 +197,11 @@ tablist:
   enabled: true
   update-ticks: 20
   show-team: true
-  team-format: "<gray>[<team><gray>] <white><player>"
+  team-format: "<dark_gray>[<team><dark_gray>] <team_name>"
   # Placeholders: <player> <online> <max> <ping> <tps> <balance> <world>
   header:
     - ""
-    - "<gradient:gold:yellow><bold>TwinksSMP</bold></gradient>"
+    - "<gradient:#FFAA00:#FFE066><bold>TwinksSMP</bold></gradient>"
     - "<gray>Welcome, <white><player><gray>!"
     - ""
   footer:
@@ -261,7 +329,7 @@ rtp:
   world: ""
   min-radius: 500
   max-radius: 5000
-  cooldown-seconds: 300
+  cooldown-seconds: 10
   cost: 0
 
 bounty:
@@ -312,7 +380,7 @@ teams:
   # Show the team name in front of players' names in chat.
   chat-tag: true
   chat-tag-format: "<gray>[<team><gray>] "
-  chat-format: "<dark_aqua>[Team] <aqua><player><gray>: <white><message>"
+  chat-format: "<gold>[Team] <yellow><player><gray>: <white><message>"
   no-team-placeholder: "<gray>None"
   info:
     - "<dark_gray>--------- <team> <dark_gray>---------"
@@ -506,7 +574,7 @@ messages:
   chat-slow-down: "<red>Slow down! You're sending messages too fast."
   chat-duplicate: "<red>Don't repeat the same message."
   chat-blocked: "<red>Your message was blocked for inappropriate language."
-  chat-blocked-staff: "<dark_red>[Filter] <red><player>: <gray><message>"
+  chat-blocked-staff: "<red>[Filter] <red><player>: <gray><message>"
 
   spawner-not-yours: "<red>That spawner belongs to someone else."
   spawner-not-empty: "<red>Sell or take the loot inside first (right-click the spawner)."
@@ -514,6 +582,12 @@ messages:
   spawner-max-stack: "<red>This spawner is full (<max> max)."
   spawner-stacked: "<gray>Added <white><amount></white>. This <yellow><mob> Spawner</yellow> is now <white>x<stack></white>."
   spawner-mined-stack: "<gray>Picked up <white><amount>x <mob> Spawner</white>."
+
+  chatgame-usage: "<red>Usage: /chatgame start [easy|medium|hard], /chatgame stop"
+  chatgame-running: "<red>A chat game is already running."
+  chatgame-stopped: "<gray>Chat game stopped."
+  chatgame-none: "<red>No chat game is running."
+  team-color-taken: "<red>Another team already uses that color."
 
   scoreboard-on: "<green>Scoreboard shown."
   scoreboard-off: "<red>Scoreboard hidden."

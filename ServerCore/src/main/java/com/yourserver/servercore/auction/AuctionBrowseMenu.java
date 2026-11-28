@@ -57,8 +57,8 @@ public class AuctionBrowseMenu extends Menu {
         inventory.setItem(CLAIM, icon(Material.CHEST, "<gold>Claim items",
                 List.of("<gray>Expired/returned items: <white>" + pending, "<yellow>Click to collect")));
         inventory.setItem(TOGGLE, mine
-                ? icon(Material.BOOK, "<aqua>All listings", List.of("<gray>Back to the auction house"))
-                : icon(Material.WRITABLE_BOOK, "<aqua>Your listings",
+                ? icon(Material.BOOK, "<yellow>All listings", List.of("<gray>Back to the auction house"))
+                : icon(Material.WRITABLE_BOOK, "<yellow>Your listings",
                         List.of("<gray>Active: <white>" + am.countBySeller(viewer), "<gray>List with <yellow>/ah sell <price>")));
         inventory.setItem(REFRESH, icon(Material.SUNFLOWER, "<green>Refresh", null));
         fill(Material.BLACK_STAINED_GLASS_PANE);

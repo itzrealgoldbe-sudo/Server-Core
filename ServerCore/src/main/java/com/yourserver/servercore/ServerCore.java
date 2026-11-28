@@ -5,6 +5,7 @@ import com.yourserver.servercore.bounty.BountyManager;
 import com.yourserver.servercore.chat.ChatFilter;
 import com.yourserver.servercore.chat.TabListManager;
 import com.yourserver.servercore.combat.CombatManager;
+import com.yourserver.servercore.games.ChatGameManager;
 import com.yourserver.servercore.spawners.SpawnerStorage;
 import com.yourserver.servercore.stats.LeaderboardMenu;
 import com.yourserver.servercore.stats.StatsManager;
@@ -58,6 +59,7 @@ public final class ServerCore extends JavaPlugin implements Listener {
     private TabListManager tabList;
     private ChatFilter chatFilter;
     private SpawnerStorage spawnerStorage;
+    private ChatGameManager chatGames;
 
     @Override
     public void onEnable() {
@@ -82,6 +84,7 @@ public final class ServerCore extends JavaPlugin implements Listener {
         tabList = new TabListManager(this);
         chatFilter = new ChatFilter(this);
         spawnerStorage = new SpawnerStorage(this);
+        chatGames = new ChatGameManager(this);
         scoreboards = new ScoreboardManager(this);
 
         economy.load();
@@ -153,7 +156,9 @@ public final class ServerCore extends JavaPlugin implements Listener {
         });
 
         Bukkit.getPluginManager().registerEvents(new MenuListener(), this);
+        Bukkit.getPluginManager().registerEvents(chatGames, this);
         Bukkit.getPluginManager().registerEvents(new TeamListener(this), this);
+        register("chatgame", chatGames);
         Bukkit.getPluginManager().registerEvents(teleporter, this);
         Bukkit.getPluginManager().registerEvents(spawners, this);
         Bukkit.getPluginManager().registerEvents(this, this);
@@ -163,6 +168,7 @@ public final class ServerCore extends JavaPlugin implements Listener {
         stats.start();
         combat.start();
         tabList.start();
+        chatGames.start();
         long spawnerTicks = Math.max(5, getConfig().getInt("spawner-stacking.loot-interval-seconds", 30)) * 20L;
         Bukkit.getScheduler().runTaskTimer(this, spawnerStorage::tick, spawnerTicks, spawnerTicks);
 
@@ -193,6 +199,7 @@ public final class ServerCore extends JavaPlugin implements Listener {
         shop.load();
         scoreboards.start();
         tabList.start();
+        chatGames.start();
         chatFilter.load();
         spawnerStorage.loadLoot();
         for (Player p : Bukkit.getOnlinePlayers()) p.updateCommands();

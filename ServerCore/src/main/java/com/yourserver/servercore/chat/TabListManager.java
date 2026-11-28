@@ -58,7 +58,8 @@ public class TabListManager {
         Team team = plugin.teams().teamOf(p.getUniqueId());
         if (team != null && plugin.getConfig().getBoolean("tablist.show-team", true)) {
             p.playerListName(Text.parse(plugin.getConfig().getString("tablist.team-format", "<gray>[<team><gray>] <white><player>"),
-                    Text.comp("team", team.displayTag()), Text.ph("player", p.getName())));
+                    Text.comp("team", team.displayTag()), Text.ph("player", p.getName()),
+                    Text.comp("team_name", Component.text(p.getName(), team.color()))));
         } else {
             p.playerListName(null);
         }

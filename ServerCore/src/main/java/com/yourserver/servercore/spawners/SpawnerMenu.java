@@ -72,7 +72,7 @@ public class SpawnerMenu extends Menu {
         inventory.setItem(SELL, icon(Material.GOLD_INGOT, "<green><bold>SELL ALL", List.of(
                 "<gray>Sell everything inside for",
                 "<green>$" + Text.money(totalWorth))));
-        inventory.setItem(TAKE_ALL, icon(Material.CHEST, "<aqua>Take everything", List.of("<gray>Moves as much as fits", "<gray>into your inventory")));
+        inventory.setItem(TAKE_ALL, icon(Material.CHEST, "<yellow>Take everything", List.of("<gray>Moves as much as fits", "<gray>into your inventory")));
         fill(Material.GRAY_STAINED_GLASS_PANE);
     }
 

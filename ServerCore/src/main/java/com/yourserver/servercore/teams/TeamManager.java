@@ -58,6 +58,13 @@ public class TeamManager {
                 plugin.getLogger().warning("Skipping broken team " + key + ": " + e.getMessage());
             }
         }
+        // Older teams may share a color: give each duplicate its own.
+        for (Team t : teams.values()) {
+            if (colorTaken(t.color(), t)) {
+                t.color(freeColor(t));
+                dirty = true;
+            }
+        }
     }
 
     public void save() {
@@ -112,9 +119,26 @@ public class TeamManager {
 
     // ---------------------------------------------------------------- changes
 
+    /** Colors handed out to new teams, in order, so every team looks different in tab and chat. */
+    private static final List<NamedTextColor> TEAM_COLORS = List.of(
+            NamedTextColor.RED, NamedTextColor.AQUA, NamedTextColor.GREEN, NamedTextColor.LIGHT_PURPLE,
+            NamedTextColor.GOLD, NamedTextColor.BLUE, NamedTextColor.YELLOW, NamedTextColor.DARK_AQUA,
+            NamedTextColor.DARK_GREEN, NamedTextColor.DARK_PURPLE, NamedTextColor.DARK_RED, NamedTextColor.WHITE,
+            NamedTextColor.GRAY, NamedTextColor.DARK_BLUE);
+
+    public boolean colorTaken(NamedTextColor color, Team except) {
+        for (Team t : teams.values()) if (t != except && t.color() == color) return true;
+        return false;
+    }
+
+    private NamedTextColor freeColor(Team except) {
+        for (NamedTextColor c : TEAM_COLORS) if (!colorTaken(c, except)) return c;
+        return TEAM_COLORS.get(java.util.concurrent.ThreadLocalRandom.current().nextInt(TEAM_COLORS.size()));
+    }
+
     public Team create(String name, UUID owner) {
-        NamedTextColor color = NamedTextColor.NAMES.value(plugin.getConfig().getString("teams.default-color", "aqua"));
-        Team team = new Team(name, owner, color == null ? NamedTextColor.AQUA : color,
+        NamedTextColor color = freeColor(null);
+        Team team = new Team(name, owner, color,
                 plugin.getConfig().getBoolean("teams.friendly-fire-default", false), System.currentTimeMillis());
         register(team);
         invites.remove(owner);

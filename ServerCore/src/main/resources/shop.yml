@@ -1,77 +1,29 @@
 # Don't change this number. The plugin uses it to update this file automatically.
-config-version: 2
+config-version: 3
 
 # TwinksSMP shop. Each item: MATERIAL: { buy: <price>, sell: <price> }
 # No "buy" = sell-only, no "sell" = buy-only. "slot" = where the icon sits in the /shop menu.
 # Prices are balanced so you can't buy something, craft it into something else and sell it for profit.
 categories:
   gear:
-    name: <red><bold>PvP Gear
-    lore: ['<gray>Totems, gapples, pearls and more']
-    icon: TOTEM_OF_UNDYING
-    slot: 19
-    title: <dark_red>Shop » PvP Gear
+    name: <gold><bold>PvP Gear
+    lore: ['<gray>Gapples, pearls and more']
+    icon: GOLDEN_APPLE
+    slot: 10
+    title: <dark_gray>Shop » <gold>PvP Gear
     items:
-      TOTEM_OF_UNDYING: {buy: 25000, sell: 1000}
-      GOLDEN_APPLE: {buy: 2500}
-      ENCHANTED_GOLDEN_APPLE: {buy: 100000}
+      GOLDEN_APPLE: {buy: 2500, sell: 200}
       ENDER_PEARL: {buy: 105, sell: 35}
-      ENDER_CHEST: {buy: 2500}
-      SHULKER_BOX: {buy: 3000}
+      ENDER_CHEST: {buy: 2500, sell: 300}
+      SHULKER_BOX: {buy: 3000, sell: 350}
       OBSIDIAN: {buy: 60, sell: 10}
       ARROW: {buy: 3, sell: 1}
-      EXPERIENCE_BOTTLE: {buy: 60}
-      COBWEB: {buy: 50}
-  blocks:
-    name: <green><bold>Building Blocks
-    lore: ['<gray>Stone, dirt, sand and more']
-    icon: GRASS_BLOCK
-    slot: 10
-    title: <dark_green>Shop » Building Blocks
-    items:
-      DIRT: {buy: 2, sell: 0.25}
-      GRASS_BLOCK: {buy: 5}
-      COARSE_DIRT: {buy: 3}
-      COBBLESTONE: {buy: 2, sell: 0.5}
-      STONE: {buy: 3, sell: 0.75}
-      SMOOTH_STONE: {buy: 5}
-      STONE_BRICKS: {buy: 5}
-      MOSSY_COBBLESTONE: {buy: 6}
-      ANDESITE: {buy: 3, sell: 0.5}
-      DIORITE: {buy: 3, sell: 0.5}
-      GRANITE: {buy: 3, sell: 0.5}
-      POLISHED_ANDESITE: {buy: 5}
-      POLISHED_DIORITE: {buy: 5}
-      POLISHED_GRANITE: {buy: 5}
-      COBBLED_DEEPSLATE: {buy: 3, sell: 0.5}
-      DEEPSLATE_BRICKS: {buy: 6}
-      DEEPSLATE_TILES: {buy: 6}
-      TUFF: {buy: 4}
-      CALCITE: {buy: 5}
-      SAND: {buy: 3, sell: 0.75}
-      RED_SAND: {buy: 4, sell: 0.75}
-      GRAVEL: {buy: 3, sell: 0.5}
-      CLAY: {buy: 8}
-      BRICKS: {buy: 10}
-      MUD_BRICKS: {buy: 8}
-      SANDSTONE: {buy: 8}
-      SMOOTH_SANDSTONE: {buy: 10}
-      RED_SANDSTONE: {buy: 10}
-      GLASS: {buy: 6}
-      OBSIDIAN: {buy: 60, sell: 10}
-      PRISMARINE: {buy: 20}
-      PRISMARINE_BRICKS: {buy: 25}
-      DARK_PRISMARINE: {buy: 30}
-      SEA_LANTERN: {buy: 40}
-      ICE: {buy: 10}
-      PACKED_ICE: {buy: 30}
-      SNOW_BLOCK: {buy: 6}
   wood:
     name: <gold><bold>Wood
     lore: [<gray>Logs and planks]
     icon: OAK_LOG
-    slot: 11
-    title: <gold>Shop » Wood
+    slot: 15
+    title: <dark_gray>Shop » <gold>Wood
     items:
       OAK_LOG: {buy: 8, sell: 2}
       SPRUCE_LOG: {buy: 8, sell: 2}
@@ -84,127 +36,26 @@ categories:
       PALE_OAK_LOG: {buy: 8, sell: 2}
       CRIMSON_STEM: {buy: 10, sell: 2}
       WARPED_STEM: {buy: 10, sell: 2}
-      BAMBOO_BLOCK: {buy: 8}
-      OAK_PLANKS: {buy: 2}
-      SPRUCE_PLANKS: {buy: 2}
-      BIRCH_PLANKS: {buy: 2}
-      JUNGLE_PLANKS: {buy: 2}
-      ACACIA_PLANKS: {buy: 2}
-      DARK_OAK_PLANKS: {buy: 2}
-      MANGROVE_PLANKS: {buy: 2}
-      CHERRY_PLANKS: {buy: 2}
-      PALE_OAK_PLANKS: {buy: 2}
-      CRIMSON_PLANKS: {buy: 2}
-      WARPED_PLANKS: {buy: 2}
-      BAMBOO_PLANKS: {buy: 2}
-      STICK: {buy: 1}
-  colors:
-    name: <light_purple><bold>Colored Blocks
-    lore: ['<gray>Concrete, wool, glass, terracotta']
-    icon: LIME_CONCRETE
-    slot: 12
-    title: <light_purple>Shop » Colored Blocks
-    items:
-      WHITE_CONCRETE: {buy: 6}
-      LIGHT_GRAY_CONCRETE: {buy: 6}
-      GRAY_CONCRETE: {buy: 6}
-      BLACK_CONCRETE: {buy: 6}
-      BROWN_CONCRETE: {buy: 6}
-      RED_CONCRETE: {buy: 6}
-      ORANGE_CONCRETE: {buy: 6}
-      YELLOW_CONCRETE: {buy: 6}
-      LIME_CONCRETE: {buy: 6}
-      GREEN_CONCRETE: {buy: 6}
-      CYAN_CONCRETE: {buy: 6}
-      LIGHT_BLUE_CONCRETE: {buy: 6}
-      BLUE_CONCRETE: {buy: 6}
-      PURPLE_CONCRETE: {buy: 6}
-      MAGENTA_CONCRETE: {buy: 6}
-      PINK_CONCRETE: {buy: 6}
-      WHITE_WOOL: {buy: 10, sell: 2}
-      LIGHT_GRAY_WOOL: {buy: 10}
-      GRAY_WOOL: {buy: 10}
-      BLACK_WOOL: {buy: 10}
-      BROWN_WOOL: {buy: 10}
-      RED_WOOL: {buy: 10}
-      ORANGE_WOOL: {buy: 10}
-      YELLOW_WOOL: {buy: 10}
-      LIME_WOOL: {buy: 10}
-      GREEN_WOOL: {buy: 10}
-      CYAN_WOOL: {buy: 10}
-      LIGHT_BLUE_WOOL: {buy: 10}
-      BLUE_WOOL: {buy: 10}
-      PURPLE_WOOL: {buy: 10}
-      MAGENTA_WOOL: {buy: 10}
-      PINK_WOOL: {buy: 10}
-      WHITE_STAINED_GLASS: {buy: 8}
-      LIGHT_GRAY_STAINED_GLASS: {buy: 8}
-      GRAY_STAINED_GLASS: {buy: 8}
-      BLACK_STAINED_GLASS: {buy: 8}
-      BROWN_STAINED_GLASS: {buy: 8}
-      RED_STAINED_GLASS: {buy: 8}
-      ORANGE_STAINED_GLASS: {buy: 8}
-      YELLOW_STAINED_GLASS: {buy: 8}
-      LIME_STAINED_GLASS: {buy: 8}
-      GREEN_STAINED_GLASS: {buy: 8}
-      CYAN_STAINED_GLASS: {buy: 8}
-      LIGHT_BLUE_STAINED_GLASS: {buy: 8}
-      BLUE_STAINED_GLASS: {buy: 8}
-      PURPLE_STAINED_GLASS: {buy: 8}
-      MAGENTA_STAINED_GLASS: {buy: 8}
-      PINK_STAINED_GLASS: {buy: 8}
-      WHITE_TERRACOTTA: {buy: 8}
-      LIGHT_GRAY_TERRACOTTA: {buy: 8}
-      GRAY_TERRACOTTA: {buy: 8}
-      BLACK_TERRACOTTA: {buy: 8}
-      BROWN_TERRACOTTA: {buy: 8}
-      RED_TERRACOTTA: {buy: 8}
-      ORANGE_TERRACOTTA: {buy: 8}
-      YELLOW_TERRACOTTA: {buy: 8}
-      LIME_TERRACOTTA: {buy: 8}
-      GREEN_TERRACOTTA: {buy: 8}
-      CYAN_TERRACOTTA: {buy: 8}
-      LIGHT_BLUE_TERRACOTTA: {buy: 8}
-      BLUE_TERRACOTTA: {buy: 8}
-      PURPLE_TERRACOTTA: {buy: 8}
-      MAGENTA_TERRACOTTA: {buy: 8}
-      PINK_TERRACOTTA: {buy: 8}
-  ores:
-    name: <aqua><bold>Ores & Minerals
-    lore: ['<gray>Diamonds, netherite and more']
-    icon: DIAMOND
-    slot: 13
-    title: <dark_aqua>Shop » Ores & Minerals
-    items:
-      COAL: {buy: 12, sell: 3}
-      COAL_BLOCK: {buy: 108, sell: 27}
-      RAW_COPPER: {sell: 2}
-      COPPER_INGOT: {buy: 10, sell: 3}
-      RAW_IRON: {sell: 5}
-      IRON_INGOT: {buy: 25, sell: 7}
-      IRON_BLOCK: {buy: 225, sell: 63}
-      RAW_GOLD: {sell: 9}
-      GOLD_INGOT: {buy: 40, sell: 12}
-      GOLD_BLOCK: {buy: 360, sell: 108}
-      REDSTONE: {buy: 6, sell: 1.5}
-      REDSTONE_BLOCK: {buy: 54, sell: 13.5}
-      LAPIS_LAZULI: {buy: 10, sell: 3}
-      LAPIS_BLOCK: {buy: 90, sell: 27}
-      AMETHYST_SHARD: {buy: 15, sell: 4}
-      QUARTZ: {buy: 12, sell: 3}
-      EMERALD: {buy: 100, sell: 30}
-      EMERALD_BLOCK: {buy: 900, sell: 270}
-      DIAMOND: {buy: 250, sell: 75}
-      DIAMOND_BLOCK: {buy: 2250, sell: 675}
-      ANCIENT_DEBRIS: {buy: 1200, sell: 350}
-      NETHERITE_SCRAP: {sell: 360}
-      NETHERITE_INGOT: {buy: 6000, sell: 1500}
+      BAMBOO_BLOCK: {buy: 8, sell: 2}
+      OAK_PLANKS: {buy: 2, sell: 0.4}
+      SPRUCE_PLANKS: {buy: 2, sell: 0.4}
+      BIRCH_PLANKS: {buy: 2, sell: 0.4}
+      JUNGLE_PLANKS: {buy: 2, sell: 0.4}
+      ACACIA_PLANKS: {buy: 2, sell: 0.4}
+      DARK_OAK_PLANKS: {buy: 2, sell: 0.4}
+      MANGROVE_PLANKS: {buy: 2, sell: 0.4}
+      CHERRY_PLANKS: {buy: 2, sell: 0.4}
+      PALE_OAK_PLANKS: {buy: 2, sell: 0.4}
+      CRIMSON_PLANKS: {buy: 2, sell: 0.4}
+      WARPED_PLANKS: {buy: 2, sell: 0.4}
+      BAMBOO_PLANKS: {buy: 2, sell: 0.4}
+      STICK: {buy: 1, sell: 0.1}
   farming:
-    name: <yellow><bold>Farming
+    name: <gold><bold>Farming
     lore: ['<gray>Crops, seeds and saplings']
     icon: WHEAT
-    slot: 14
-    title: <gold>Shop » Farming
+    slot: 11
+    title: <dark_gray>Shop » <gold>Farming
     items:
       WHEAT_SEEDS: {buy: 2, sell: 0.5}
       WHEAT: {buy: 15, sell: 5}
@@ -224,31 +75,32 @@ categories:
       NETHER_WART: {buy: 18, sell: 6}
       BROWN_MUSHROOM: {buy: 12, sell: 4}
       RED_MUSHROOM: {buy: 12, sell: 4}
-      BONE_MEAL: {buy: 10}
-      OAK_SAPLING: {buy: 15}
-      SPRUCE_SAPLING: {buy: 15}
-      BIRCH_SAPLING: {buy: 15}
-      JUNGLE_SAPLING: {buy: 15}
-      ACACIA_SAPLING: {buy: 15}
-      DARK_OAK_SAPLING: {buy: 15}
-      CHERRY_SAPLING: {buy: 20}
+      BONE_MEAL: {buy: 25, sell: 1}
+      OAK_SAPLING: {buy: 15, sell: 1}
+      SPRUCE_SAPLING: {buy: 15, sell: 1}
+      BIRCH_SAPLING: {buy: 15, sell: 1}
+      JUNGLE_SAPLING: {buy: 15, sell: 1}
+      ACACIA_SAPLING: {buy: 15, sell: 1}
+      DARK_OAK_SAPLING: {buy: 15, sell: 1}
+      CHERRY_SAPLING: {buy: 20, sell: 1}
+      SEA_PICKLE: {buy: 20, sell: 5}
   food:
-    name: <red><bold>Food
+    name: <gold><bold>Food
     lore: [<gray>Stay fed]
     icon: COOKED_BEEF
-    slot: 15
-    title: <dark_red>Shop » Food
+    slot: 12
+    title: <dark_gray>Shop » <gold>Food
     items:
-      BREAD: {buy: 15}
+      BREAD: {buy: 15, sell: 4}
       APPLE: {buy: 10, sell: 3}
-      COOKED_BEEF: {buy: 35}
-      COOKED_PORKCHOP: {buy: 20}
-      COOKED_CHICKEN: {buy: 25}
-      COOKED_MUTTON: {buy: 15}
-      BAKED_POTATO: {buy: 12}
-      GOLDEN_CARROT: {buy: 60}
-      PUMPKIN_PIE: {buy: 25}
-      CAKE: {buy: 80}
+      COOKED_BEEF: {buy: 35, sell: 6}
+      COOKED_PORKCHOP: {buy: 20, sell: 6}
+      COOKED_CHICKEN: {buy: 25, sell: 4}
+      COOKED_MUTTON: {buy: 15, sell: 4}
+      BAKED_POTATO: {buy: 12, sell: 5}
+      GOLDEN_CARROT: {buy: 60, sell: 12}
+      PUMPKIN_PIE: {buy: 25, sell: 6}
+      CAKE: {buy: 80, sell: 20}
       BEEF: {sell: 4}
       PORKCHOP: {sell: 4}
       CHICKEN: {sell: 3}
@@ -260,11 +112,11 @@ categories:
       CARROT: {buy: 12, sell: 4}
       SWEET_BERRIES: {buy: 9, sell: 3}
   mobs:
-    name: <dark_red><bold>Mob Drops
+    name: <gold><bold>Mob Drops
     lore: [<gray>Sell your grinder loot]
     icon: ROTTEN_FLESH
-    slot: 16
-    title: <dark_red>Shop » Mob Drops
+    slot: 14
+    title: <dark_gray>Shop » <gold>Mob Drops
     items:
       ROTTEN_FLESH: {sell: 5}
       BONE: {sell: 5}
@@ -279,159 +131,43 @@ categories:
       GLOW_INK_SAC: {buy: 15, sell: 5}
       SLIME_BALL: {buy: 36, sell: 12}
       ENDER_PEARL: {buy: 105, sell: 35}
-      BLAZE_ROD: {buy: 120, sell: 40}
       MAGMA_CREAM: {buy: 75, sell: 25}
       GHAST_TEAR: {sell: 50}
       PHANTOM_MEMBRANE: {buy: 45, sell: 15}
       PRISMARINE_SHARD: {buy: 10, sell: 3}
       PRISMARINE_CRYSTALS: {buy: 12, sell: 4}
       RABBIT_HIDE: {sell: 3}
-      WITHER_SKELETON_SKULL: {buy: 3000, sell: 800}
-      NETHER_STAR: {buy: 25000, sell: 6000}
   redstone:
-    name: <red><bold>Redstone
+    name: <gold><bold>Redstone
     lore: [<gray>Contraptions and farms]
     icon: REDSTONE
-    slot: 20
-    title: <red>Shop » Redstone
+    slot: 16
+    title: <dark_gray>Shop » <gold>Redstone
     items:
-      REDSTONE_TORCH: {buy: 8}
-      REPEATER: {buy: 25}
-      COMPARATOR: {buy: 50}
-      PISTON: {buy: 40}
-      STICKY_PISTON: {buy: 70}
-      OBSERVER: {buy: 50}
-      HOPPER: {buy: 150}
-      DISPENSER: {buy: 40}
-      DROPPER: {buy: 30}
-      LEVER: {buy: 3}
-      STONE_BUTTON: {buy: 2}
-      STONE_PRESSURE_PLATE: {buy: 4}
-      REDSTONE_LAMP: {buy: 40}
-      DAYLIGHT_DETECTOR: {buy: 60}
-      TARGET: {buy: 30}
-      TRIPWIRE_HOOK: {buy: 15}
-      SLIME_BLOCK: {buy: 225}
-      HONEY_BLOCK: {buy: 100}
-      RAIL: {buy: 8}
-      POWERED_RAIL: {buy: 60}
-      MINECART: {buy: 120}
-      TNT: {buy: 100}
-  nether:
-    name: <dark_red><bold>Nether
-    lore: [<gray>Nether blocks]
-    icon: NETHERRACK
-    slot: 21
-    title: <dark_red>Shop » Nether
-    items:
-      NETHERRACK: {buy: 2, sell: 0.25}
-      SOUL_SAND: {buy: 8, sell: 1}
-      SOUL_SOIL: {buy: 8, sell: 1}
-      NETHER_BRICKS: {buy: 10}
-      RED_NETHER_BRICKS: {buy: 15}
-      GLOWSTONE_DUST: {buy: 8, sell: 2}
-      GLOWSTONE: {buy: 32, sell: 8}
-      MAGMA_BLOCK: {buy: 15, sell: 3}
-      BLACKSTONE: {buy: 4, sell: 0.5}
-      POLISHED_BLACKSTONE_BRICKS: {buy: 8}
-      BASALT: {buy: 4, sell: 0.5}
-      CRYING_OBSIDIAN: {buy: 80, sell: 15}
-      SHROOMLIGHT: {buy: 25, sell: 5}
-      QUARTZ_BLOCK: {buy: 48}
-      CRIMSON_NYLIUM: {buy: 10}
-      WARPED_NYLIUM: {buy: 10}
-      BLAZE_ROD: {buy: 120, sell: 40}
-      NETHER_WART: {buy: 18, sell: 6}
-      MAGMA_CREAM: {buy: 75, sell: 25}
-      QUARTZ: {buy: 12, sell: 3}
-  end:
-    name: <dark_purple><bold>The End
-    lore: [<gray>End blocks and loot]
-    icon: END_STONE
-    slot: 22
-    title: <dark_purple>Shop » The End
-    items:
-      END_STONE: {buy: 5, sell: 1}
-      END_STONE_BRICKS: {buy: 8}
-      PURPUR_BLOCK: {buy: 12}
-      CHORUS_FRUIT: {buy: 5, sell: 1}
-      END_ROD: {buy: 30}
-      SHULKER_SHELL: {sell: 150}
-      DRAGON_BREATH: {buy: 200, sell: 40}
-  decor:
-    name: <aqua><bold>Decoration
-    lore: ['<gray>Lights, furniture and plants']
-    icon: LANTERN
-    slot: 23
-    title: <dark_aqua>Shop » Decoration
-    items:
-      TORCH: {buy: 2}
-      LANTERN: {buy: 20}
-      SOUL_LANTERN: {buy: 20}
-      CAMPFIRE: {buy: 30}
-      BOOKSHELF: {buy: 60}
-      CHEST: {buy: 15}
-      BARREL: {buy: 15}
-      CRAFTING_TABLE: {buy: 8}
-      FURNACE: {buy: 10}
-      SMOKER: {buy: 30}
-      BLAST_FURNACE: {buy: 60}
-      GLASS_PANE: {buy: 3}
-      LADDER: {buy: 3}
-      SCAFFOLDING: {buy: 5}
-      ITEM_FRAME: {buy: 20}
-      GLOW_ITEM_FRAME: {buy: 40}
-      PAINTING: {buy: 15}
-      FLOWER_POT: {buy: 6}
-      MOSS_BLOCK: {buy: 8}
-      OAK_LEAVES: {buy: 3}
-      POPPY: {buy: 3, sell: 0.5}
-      DANDELION: {buy: 3}
-      SUNFLOWER: {buy: 6}
-      LILY_PAD: {buy: 5}
-      CHAIN: {buy: 10}
-      BELL: {buy: 300}
-  special:
-    name: <gold><bold>Special
-    lore: [<gray>Rare and useful items]
-    icon: TOTEM_OF_UNDYING
-    slot: 24
-    title: <gold>Shop » Special
-    items:
-      EXPERIENCE_BOTTLE: {buy: 60}
-      NAME_TAG: {buy: 500}
-      SADDLE: {buy: 400}
-      LEAD: {buy: 60}
-      BOOK: {buy: 20}
-      ENCHANTING_TABLE: {buy: 1500}
-      ANVIL: {buy: 800}
-      BREWING_STAND: {buy: 200}
-      ELYTRA: {buy: 75000}
-      TRIDENT: {buy: 8000}
-      HEART_OF_THE_SEA: {buy: 5000}
-      BEACON: {buy: 50000}
-      SPONGE: {buy: 300}
-  spawners:
-    name: <dark_aqua><bold>Spawners
-    lore: [<gray>Mob spawners - mine with Silk Touch]
-    icon: SPAWNER
-    slot: 25
-    title: <dark_aqua>Shop » Spawners
-    items:
-      PIG_SPAWNER: {buy: 25000}
-      COW_SPAWNER: {buy: 25000}
-      SHEEP_SPAWNER: {buy: 25000}
-      CHICKEN_SPAWNER: {buy: 20000}
-      ZOMBIE_SPAWNER: {buy: 40000}
-      SKELETON_SPAWNER: {buy: 50000}
-      SPIDER_SPAWNER: {buy: 40000}
-      CAVE_SPIDER_SPAWNER: {buy: 40000}
-      CREEPER_SPAWNER: {buy: 75000}
-      SLIME_SPAWNER: {buy: 90000}
-      MAGMA_CUBE_SPAWNER: {buy: 90000}
-      WITCH_SPAWNER: {buy: 120000}
-      ENDERMAN_SPAWNER: {buy: 125000}
-      ZOMBIFIED_PIGLIN_SPAWNER: {buy: 125000}
-      BLAZE_SPAWNER: {buy: 150000}
-      IRON_GOLEM_SPAWNER: {buy: 250000}
-sell-only: {FLINT: 0.5, SUGAR: 1, GOLD_NUGGET: 4}
+      REDSTONE_TORCH: {buy: 8, sell: 2}
+      REPEATER: {buy: 25, sell: 6}
+      COMPARATOR: {buy: 50, sell: 12}
+      PISTON: {buy: 40, sell: 10}
+      STICKY_PISTON: {buy: 70, sell: 17}
+      OBSERVER: {buy: 50, sell: 12}
+      HOPPER: {buy: 150, sell: 35}
+      DISPENSER: {buy: 40, sell: 10}
+      DROPPER: {buy: 30, sell: 7}
+      LEVER: {buy: 3, sell: 0.75}
+      STONE_BUTTON: {buy: 2, sell: 0.5}
+      STONE_PRESSURE_PLATE: {buy: 4, sell: 1}
+      REDSTONE_LAMP: {buy: 40, sell: 10}
+      DAYLIGHT_DETECTOR: {buy: 60, sell: 15}
+      TARGET: {buy: 30, sell: 7}
+      TRIPWIRE_HOOK: {buy: 15, sell: 4}
+      SLIME_BLOCK: {buy: 225, sell: 108}
+      HONEY_BLOCK: {buy: 100, sell: 25}
+      RAIL: {buy: 8, sell: 2}
+      POWERED_RAIL: {buy: 60, sell: 15}
+      MINECART: {buy: 120, sell: 30}
+      TNT: {buy: 100, sell: 25}
+sell-only: {FLINT: 0.5, SUGAR: 1, GOLD_NUGGET: 4, DIRT: 0.25, COBBLESTONE: 0.5, STONE: 0.75, ANDESITE: 0.5, DIORITE: 0.5, GRANITE: 0.5, COBBLED_DEEPSLATE: 0.5, SAND: 0.75, RED_SAND: 0.75, GRAVEL: 0.5, WHITE_WOOL: 2,
+  COAL: 3, COAL_BLOCK: 27, RAW_COPPER: 2, COPPER_INGOT: 3, RAW_IRON: 5, IRON_INGOT: 7, IRON_BLOCK: 63, RAW_GOLD: 9, GOLD_INGOT: 12, GOLD_BLOCK: 108, REDSTONE: 1.5, REDSTONE_BLOCK: 13.5, LAPIS_LAZULI: 3,
+  LAPIS_BLOCK: 27, AMETHYST_SHARD: 4, QUARTZ: 3, EMERALD: 30, EMERALD_BLOCK: 270, DIAMOND: 75, DIAMOND_BLOCK: 675, ANCIENT_DEBRIS: 350, NETHERITE_SCRAP: 360, NETHERITE_INGOT: 1500, POPPY: 0.5, END_STONE: 1,
+  CHORUS_FRUIT: 1, SHULKER_SHELL: 150, DRAGON_BREATH: 40, NETHERRACK: 0.25, SOUL_SAND: 1, SOUL_SOIL: 1, GLOWSTONE_DUST: 2, GLOWSTONE: 8, MAGMA_BLOCK: 3, BLACKSTONE: 0.5, BASALT: 0.5, CRYING_OBSIDIAN: 15,
+  SHROOMLIGHT: 5, BLAZE_ROD: 40, TOTEM_OF_UNDYING: 1000, ENCHANTED_GOLDEN_APPLE: 1500, WITHER_SKELETON_SKULL: 800, NETHER_STAR: 6000, EXPERIENCE_BOTTLE: 5, COBWEB: 2}
