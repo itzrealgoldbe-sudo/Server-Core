@@ -5,7 +5,6 @@ import com.yourserver.servercore.bounty.BountyManager;
 import com.yourserver.servercore.chat.ChatFilter;
 import com.yourserver.servercore.chat.TabListManager;
 import com.yourserver.servercore.combat.CombatManager;
-import com.yourserver.servercore.games.ChatGameManager;
 import com.yourserver.servercore.spawners.SpawnerStorage;
 import com.yourserver.servercore.stats.LeaderboardMenu;
 import com.yourserver.servercore.stats.StatsManager;
@@ -59,14 +58,16 @@ public final class ServerCore extends JavaPlugin implements Listener {
     private TabListManager tabList;
     private ChatFilter chatFilter;
     private SpawnerStorage spawnerStorage;
-    private ChatGameManager chatGames;
 
     @Override
     public void onEnable() {
         // Replace old config.yml / shop.yml with the ones inside this jar when the jar's are newer.
         updateResource("config.yml");
         updateResource("shop.yml");
+        repairResource("config.yml");
+        repairResource("shop.yml");
         saveDefaultConfig();
+        fillMissingConfig();
         Text.init(getConfig());
 
         economy = new Economy(this);
@@ -84,7 +85,6 @@ public final class ServerCore extends JavaPlugin implements Listener {
         tabList = new TabListManager(this);
         chatFilter = new ChatFilter(this);
         spawnerStorage = new SpawnerStorage(this);
-        chatGames = new ChatGameManager(this);
         scoreboards = new ScoreboardManager(this);
 
         economy.load();
@@ -156,9 +156,7 @@ public final class ServerCore extends JavaPlugin implements Listener {
         });
 
         Bukkit.getPluginManager().registerEvents(new MenuListener(), this);
-        Bukkit.getPluginManager().registerEvents(chatGames, this);
         Bukkit.getPluginManager().registerEvents(new TeamListener(this), this);
-        register("chatgame", chatGames);
         Bukkit.getPluginManager().registerEvents(teleporter, this);
         Bukkit.getPluginManager().registerEvents(spawners, this);
         Bukkit.getPluginManager().registerEvents(this, this);
@@ -168,7 +166,6 @@ public final class ServerCore extends JavaPlugin implements Listener {
         stats.start();
         combat.start();
         tabList.start();
-        chatGames.start();
         long spawnerTicks = Math.max(5, getConfig().getInt("spawner-stacking.loot-interval-seconds", 30)) * 20L;
         Bukkit.getScheduler().runTaskTimer(this, spawnerStorage::tick, spawnerTicks, spawnerTicks);
 
@@ -194,12 +191,13 @@ public final class ServerCore extends JavaPlugin implements Listener {
     }
 
     public void reloadAll() {
-        reloadConfig();
+        repairResource("config.yml");
+        repairResource("shop.yml");
+        fillMissingConfig();
         Text.init(getConfig());
         shop.load();
         scoreboards.start();
         tabList.start();
-        chatGames.start();
         chatFilter.load();
         spawnerStorage.loadLoot();
         for (Player p : Bukkit.getOnlinePlayers()) p.updateCommands();
@@ -213,6 +211,47 @@ public final class ServerCore extends JavaPlugin implements Listener {
         if (bounties != null) bounties.save();
         if (stats != null) stats.save();
         if (spawnerStorage != null) spawnerStorage.save();
+    }
+
+    /**
+     * If a .yml file can't be read (bad spacing, a broken paste, a tab), keep it as a backup
+     * and write a fresh working copy from inside the jar, so the plugin never runs on a broken file.
+     */
+    private void repairResource(String name) {
+        java.io.File file = new java.io.File(getDataFolder(), name);
+        if (!file.exists()) return;
+        try {
+            new org.bukkit.configuration.file.YamlConfiguration().load(file);
+        } catch (Exception e) {
+            String stamp = new java.text.SimpleDateFormat("yyyyMMdd-HHmmss").format(new java.util.Date());
+            java.io.File backup = new java.io.File(getDataFolder(), name.replace(".yml", "-broken-" + stamp + ".yml"));
+            if (file.renameTo(backup)) {
+                saveResource(name, false);
+                getLogger().warning(name + " had a mistake in it and couldn't be read, so a fresh one was made. "
+                        + "Your old file was saved as " + backup.getName() + ". Problem: " + e.getMessage());
+            }
+        }
+    }
+
+    /** Adds any settings or messages missing from config.yml (e.g. deleted lines), keeping everything else. */
+    private void fillMissingConfig() {
+        reloadConfig();
+        org.bukkit.configuration.file.FileConfiguration cfg = getConfig();
+        org.bukkit.configuration.Configuration defaults = cfg.getDefaults();
+        if (defaults == null) return;
+        int added = 0;
+        for (String key : defaults.getKeys(true)) {
+            if (defaults.isConfigurationSection(key)) continue;
+            if (!cfg.contains(key, true)) {
+                cfg.set(key, defaults.get(key));
+                added++;
+            }
+        }
+        if (added > 0) {
+            saveConfig();
+            getLogger().info("Added " + added + " missing line(s) back into config.yml.");
+        }
+        Text.init(cfg);
     }
 
     /**

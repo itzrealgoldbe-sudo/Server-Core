@@ -54,13 +54,6 @@ create, invite, join, leave, kick, promote, demote, transfer, info, list, chat, 
 - **Combat tag:** 15s after a hit, actionbar timer, logging out = death, blocks /home /tpa /rtp /team home /shop /sell /ah /vanish
 - **Bounties:** `/bounty set <player> <amount>` (min $100), killer collects (not teammates), `/bounty list`, `/bounty check`
 
-## Chat games
-Every 15 minutes (2+ players online) a question pops up in chat: math, unscramble or Minecraft trivia. First right answer wins.
-- Easy: $500, 16 golden carrots, 4 pearls or 16 iron
-- Medium: $2,500, 5 diamonds, 3 golden apples or 32 XP bottles
-- Hard: $10,000, a totem, an enchanted golden apple or a netherite ingot
-- Admin: `/chatgame start [easy|medium|hard]`, `/chatgame stop`
-
 ## Leaderboards — `/lb`
 Money, Kills, Deaths, Playtime, Blocks Mined, Blocks Placed, Mobs Killed, Money Made Selling, Money Spent — top 10 + your rank.
 

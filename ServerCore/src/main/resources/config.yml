@@ -121,75 +121,6 @@ combat:
     - sell
     - vanish
 
-chat-games:
-  # A question pops up in chat. First correct answer wins. Harder tier = better prize.
-  enabled: true
-  interval-minutes: 15
-  answer-seconds: 60
-  # Only run when at least this many players are online.
-  min-players: 2
-  announce:
-    - "<dark_gray><strikethrough>                                        "
-    - "<gold><bold>CHAT GAME</bold> <dark_gray>» <tier>"
-    - "<white><question>"
-    - "<gray>Prize: <yellow><reward> <dark_gray>• <gray><seconds>s to answer"
-    - "<dark_gray><strikethrough>                                        "
-  winner: "<gold><bold>CHAT GAME</bold> <dark_gray>» <yellow><player> <gray>got it in <white><seconds>s <gray>(<white><answer><gray>) and won <yellow><reward><gray>!"
-  no-winner: "<gold><bold>CHAT GAME</bold> <dark_gray>» <gray>Nobody got it. The answer was <white><answer><gray>."
-  # Prizes: "item MATERIAL amount" or "money amount". One is picked at random.
-  tiers:
-    easy:
-      name: "<green>Easy"
-      chance: 50
-      rewards:
-        - "money 500"
-        - "item GOLDEN_CARROT 16"
-        - "item ENDER_PEARL 4"
-        - "item IRON_INGOT 16"
-    medium:
-      name: "<yellow>Medium"
-      chance: 35
-      rewards:
-        - "money 2500"
-        - "item DIAMOND 5"
-        - "item GOLDEN_APPLE 3"
-        - "item EXPERIENCE_BOTTLE 32"
-    hard:
-      name: "<red>Hard"
-      chance: 15
-      rewards:
-        - "money 10000"
-        - "item TOTEM_OF_UNDYING 1"
-        - "item ENCHANTED_GOLDEN_APPLE 1"
-        - "item NETHERITE_INGOT 1"
-  # Words to unscramble.
-  words:
-    easy: [sword, apple, stone, arrow, torch, steak, bread, totem, pearl, wheat]
-    medium: [diamond, emerald, obsidian, skeleton, enderman, redstone, creeper, pickaxe]
-    hard: [enchantment, cartographer, protection, efficiency, unbreaking, netherite, sharpness]
-  # Trivia: "question|answer" (extra accepted answers after a /).
-  trivia:
-    easy:
-      - "What mob explodes and drops gunpowder?|creeper"
-      - "What item do you use to tame a wolf?|bone/bones"
-      - "What block is a nether portal frame made of?|obsidian"
-      - "How many iron ingots make one iron block?|9/nine"
-      - "What mob drops ender pearls?|enderman/endermen"
-    medium:
-      - "How many obsidian does the smallest nether portal need (no corners)?|10/ten"
-      - "What do you combine with blaze powder to make an Eye of Ender?|ender pearl/enderpearl"
-      - "What mob drops blaze rods?|blaze/blazes"
-      - "How many ender pearls fit in one stack?|16/sixteen"
-      - "What mob can drop a trident?|drowned"
-      - "What block do sea pickles need under them to grow with bone meal?|coral/coral block"
-    hard:
-      - "What is the max level of Sharpness?|5/v/five"
-      - "What is the max level of Protection?|4/iv/four"
-      - "How many netherite scrap make one netherite ingot?|4/four"
-      - "What mob drops a totem of undying?|evoker/evokers"
-      - "How many eyes of ender fill a whole end portal?|12/twelve"
-      - "How much health does the Ender Dragon have?|200"
-
 leaderboard:
   title: "<dark_gray>Leaderboards"
 
@@ -583,10 +514,6 @@ messages:
   spawner-stacked: "<gray>Added <white><amount></white>. This <yellow><mob> Spawner</yellow> is now <white>x<stack></white>."
   spawner-mined-stack: "<gray>Picked up <white><amount>x <mob> Spawner</white>."
 
-  chatgame-usage: "<red>Usage: /chatgame start [easy|medium|hard], /chatgame stop"
-  chatgame-running: "<red>A chat game is already running."
-  chatgame-stopped: "<gray>Chat game stopped."
-  chatgame-none: "<red>No chat game is running."
   team-color-taken: "<red>Another team already uses that color."
 
   scoreboard-on: "<green>Scoreboard shown."

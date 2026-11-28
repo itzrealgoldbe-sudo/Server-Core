@@ -100,10 +100,6 @@ commands:
     description: Server leaderboards.
     aliases: [lb, top, leaderboards]
     permission: servercore.leaderboard
-  chatgame:
-    description: Start or stop a chat game.
-    usage: /chatgame <start [easy|medium|hard]|stop>
-    permission: servercore.chatgame.admin
   sidebar:
     description: Toggle your scoreboard.
     aliases: [sb]
@@ -176,8 +172,6 @@ permissions:
   servercore.chatfilter.notify:
     default: op
   servercore.spawner.admin:
-    default: op
-  servercore.chatgame.admin:
     default: op
   servercore.teleport.bypassdelay:
     default: op

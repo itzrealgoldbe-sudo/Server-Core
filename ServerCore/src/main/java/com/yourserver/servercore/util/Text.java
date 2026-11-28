@@ -26,7 +26,8 @@ public final class Text {
 
     public static void init(FileConfiguration cfg) {
         config = cfg;
-        prefix = cfg.getString("prefix", "");
+        String p = cfg.getString("prefix");
+        prefix = p == null ? "" : p;
     }
 
     public static Component parse(String raw, TagResolver... resolvers) {
@@ -45,8 +46,11 @@ public final class Text {
     }
 
     public static void send(CommandSender to, String key, TagResolver... resolvers) {
-        String raw = config.getString("messages." + key, "<red>Missing message: " + key);
-        if (raw == null || raw.isEmpty()) return;
+        // No explicit default here on purpose: getString(path) falls back to the copy of config.yml
+        // inside the jar, so a broken or old config.yml on the server still shows proper messages.
+        String raw = config.getString("messages." + key);
+        if (raw == null) raw = "<red>Missing message: " + key;
+        if (raw.isEmpty()) return;
         to.sendMessage(parse(prefix + raw, resolvers));
     }
 
